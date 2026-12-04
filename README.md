@@ -1,2 +1,0 @@
-# earned
-PPE Capstone
