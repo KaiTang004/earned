@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Earned? — Opportunity, fairness, and desert</title>
+  <style>:root{--paper:#f1efe9;--ink:#1a2236;--mute:#59607a;--rule:#c8c4b6;--navy:#14264a;--oxblood:#7b1e2b;--brass:#a9822f;--wash:#e6e2d4;--onnavy:#f7f3e6;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1a30;--ink:#ebe7da;--mute:#a4abc0;--rule:#2c3a5c;--navy:#d9b25f;--oxblood:#e58b96;--brass:#d9b25f;--wash:#18264a;--onnavy:#0f1a30;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1a30;--ink:#ebe7da;--mute:#a4abc0;--rule:#2c3a5c;--navy:#d9b25f;--oxblood:#e58b96;--brass:#d9b25f;--wash:#18264a;--onnavy:#0f1a30;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Charter,"Iowan Old Style",Georgia,serif;border-top:8px solid var(--navy)}
+main{max-width:44rem;margin:1.5rem auto 0;padding:2rem 1.5rem;border:3px double var(--navy);background:var(--paper)}
+h1{font-size:3.4rem;margin:.4rem 0;letter-spacing:.01em;line-height:1.05;text-align:center}
+h2{font-size:1.6rem;line-height:1.25;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--brass)}
+.seal{width:4rem;height:4rem;margin:0 auto;border:3px double var(--brass);border-radius:50%;display:grid;place-items:center;font-size:1.9rem;color:var(--brass)}
+.tagline{text-align:center;font-style:italic;color:var(--mute);margin:0 0 1.5rem}
+.lede{font-size:1.25rem;line-height:1.45;margin:.8rem 0;padding-left:1rem;border-left:3px solid var(--brass)}
+.note,footer{color:var(--mute);font-size:.88rem;font-family:system-ui,sans-serif}
+footer{max-width:44rem;margin:0 auto;padding:1rem 1.5rem 3rem}
+button{font:600 .95rem system-ui,sans-serif;padding:.6rem 1.3rem;border:2px solid var(--brass);background:var(--navy);color:var(--onnavy);border-radius:2px;cursor:pointer}
+button.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--oxblood);outline-offset:2px}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.25rem 0}
+label{display:block;font-family:system-ui,sans-serif;font-size:.95rem;margin-bottom:.9rem}
+select{display:block;width:100%;font:inherit;font-family:system-ui,sans-serif;padding:.5rem;margin-top:.3rem;border:2px solid var(--navy);background:var(--paper);color:var(--ink)}
+.hud{border:1px solid var(--navy);background:var(--wash);padding:.7rem 1rem;margin-bottom:1.5rem;font-family:system-ui,sans-serif;font-size:.85rem}
+.track{list-style:none;display:flex;justify-content:space-between;gap:.4rem;margin:0 0 .5rem;padding:0}
+.track li{flex:1;text-align:center;color:var(--mute);padding-top:.5rem;border-top:4px solid var(--rule)}
+.track li.done{border-color:var(--brass)}
+.track li.now{border-color:var(--oxblood);color:var(--ink);font-weight:700}
+.meters{display:flex;gap:1.5rem;flex-wrap:wrap}
+.pips{color:var(--brass);letter-spacing:.1em}
+.event{font-size:1.15rem}
+.choices{display:grid;gap:.8rem;margin:1.2rem 0}
+.choice{display:block;width:100%;text-align:left;font:1rem/1.45 Charter,Georgia,serif;padding:.9rem 1rem;background:var(--paper);color:var(--ink);border:2px solid var(--navy);border-left:8px solid var(--brass)}
+.choice b{display:block;font-size:1.1rem}
+.choice:hover{background:var(--wash)}
+.letter{border:1px solid var(--navy);background:var(--wash);padding:1.2rem 1.4rem;margin:1rem 0}
+.prem{border-left:5px solid var(--navy);padding:.2rem 0 .2rem 1rem;margin:1.25rem 0}
+.prem.normative{border-color:var(--oxblood)}
+.tag{font:.8rem system-ui,sans-serif;color:var(--mute)}
+.draft{font:.75rem system-ui,sans-serif;background:var(--wash);padding:.05rem .4rem;border-radius:2px;margin-left:.4rem}
+.opt{display:inline-block;margin:.4rem 1rem 0 0;font-size:.95rem}
+.concl{border-top:2px solid var(--navy);padding-top:.7rem;font-weight:700}
+.status{background:var(--wash);border-left:4px solid var(--oxblood);padding:.7rem 1rem;margin:1.25rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.exit{margin:.9rem 0}.exit b{display:block}
+.link{display:inline-block;margin:.5rem .5rem .25rem 0;background:var(--wash);border:2px solid var(--oxblood);color:var(--oxblood);padding:.4rem .9rem;border-radius:2px;font:700 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}.link::before{content:"ⓘ "}.link:hover{background:var(--oxblood);color:var(--paper)}
+dialog{max-width:34rem;border:3px double var(--navy);background:var(--paper);color:var(--ink);padding:1.25rem}
+dialog::backdrop{background:#0a1226aa}
+dl{font-family:system-ui,sans-serif;font-size:.92rem}dt{font-weight:700;margin-top:.6rem}dd{margin:0}
+.err{color:var(--oxblood)}
+
+.choice.picked{background:var(--wash);border-color:var(--oxblood);border-left-color:var(--oxblood)}
+.part{font:italic .95rem system-ui,sans-serif;color:var(--brass);margin:0 0 .3rem}
+.how{margin:1.5rem 0;border:1px solid var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--paper))}
+.how p{margin:0;padding:.8rem 1rem;font-size:.98rem}
+.how .main-part{border-top:1px solid var(--brass);border-left:6px solid var(--brass);font-size:1.05rem}
+
+/* Keep the original paper-and-ink palette; improve desktop controls and accessibility. */
+.site-nav{max-width:44rem;margin:1rem auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .5rem;font:600 .9rem system-ui,sans-serif}
+.site-nav button{background:transparent;color:var(--ink);border-color:var(--rule);padding:.5rem .75rem}
+.screen-title{text-align:left;font-size:2.15rem;line-height:1.15;margin:0 0 1.2rem;overflow-wrap:anywhere}
+.seal + .screen-title{text-align:center;font-size:3.4rem;margin:.8rem 0}
+.screen-title:focus{outline:none}
+h2{margin-top:1.7rem}h3{font-size:1.1rem;line-height:1.35;margin:1rem 0 .5rem}
+p{overflow-wrap:anywhere}
+.part{color:var(--mute)}
+button.picked{background:var(--wash);color:var(--ink);border-color:var(--oxblood);box-shadow:inset 0 -3px var(--oxblood)}
+button:disabled{opacity:.65}
+.choice-cost{display:block;font:.85rem/1.5 system-ui,sans-serif;color:var(--mute);margin-top:.4rem}
+.method-note{border-left:4px solid var(--brass);padding:.7rem 1rem;background:color-mix(in srgb,var(--brass) 12%,var(--paper));font: .95rem/1.6 system-ui,sans-serif}
+fieldset{border:1px solid var(--rule);padding:.7rem 1rem;margin:1rem 0;min-width:0}
+legend{font:600 .9rem system-ui,sans-serif;padding:0 .3rem}
+.opt{min-height:44px;display:inline-flex;align-items:center;gap:.35rem;margin:0 .8rem 0 0;cursor:pointer}
+input[type=radio]{width:1.1rem;height:1.1rem;accent-color:var(--oxblood);margin:0}
+textarea{display:block;width:100%;resize:vertical;min-height:6rem;padding:.75rem;background:var(--paper);color:var(--ink);border:1px solid var(--navy);font:1rem/1.5 system-ui,sans-serif;margin:.5rem 0 1.25rem}
+textarea:focus-visible,a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--oxblood);outline-offset:3px}
+label:has(+textarea){margin-top:1.5rem;font-weight:600}
+details{margin:1rem 0;border:1px solid var(--rule);padding:.6rem .8rem}
+summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
+details p:last-child{margin-bottom:.3rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:1.25rem 0}
+table{border-collapse:collapse;width:100%;font:.88rem/1.5 system-ui,sans-serif;text-align:left}
+caption{text-align:left;color:var(--mute);padding-bottom:.7rem}
+td,th{padding:.6rem .4rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+.score-list{margin:1rem 0}
+.score-row{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(3rem,1fr) 3rem;align-items:center;gap:.6rem;padding:.4rem 0;font:.9rem system-ui,sans-serif}
+.score-row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+meter{width:100%;height:1.2rem;accent-color:var(--navy)}
+.summary-card{margin:1.5rem 0;padding:0 1rem 1rem;border:1px solid var(--rule)}
+.assessment-summary{border-left:3px solid var(--brass);padding:0 0 0 .8rem}
+blockquote{border-left:3px solid var(--rule);margin:1rem 0;padding-left:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.policy-argument{padding-left:1.4rem}.policy-argument li{margin:1rem 0}
+.source-entry{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:.5rem}
+a{color:var(--oxblood);text-underline-offset:.2em}
+dialog{width:calc(100% - 2rem);max-width:42rem;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain}
+.skip{position:absolute;left:1rem;top:-6rem;background:var(--paper);padding:1rem;z-index:5}.skip:focus{top:.5rem}
+.err{font:600 .95rem/1.6 system-ui,sans-serif}
+@media print{.site-nav,.skip,footer,button,dialog{display:none!important}body{border:0;background:white;color:black}main{border:0;max-width:none;margin:0;padding:0}}
+
+.dialog-close{position:sticky;bottom:0;display:block;margin:1rem 0 0 auto;width:2.5rem;height:2.5rem;padding:0;font:1.8rem/1 system-ui,sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
+
+.intro-description{text-align:center;color:var(--mute);font:.95rem/1.5 system-ui,sans-serif;margin:.6rem 0 1rem}
+
+.given{padding:.6rem 1rem;margin:1rem 0 1.5rem;background:var(--wash);border-left:3px solid var(--brass)}
+.given h3{margin:.2rem 0}.given p{margin:.4rem 0}
+
+.track .stage-link{display:block;width:100%;padding:.3rem 0;border:0;background:transparent;color:inherit;font:inherit}
+.track .stage-link:not(:disabled):hover{text-decoration:underline}
+.track .stage-link:disabled{opacity:.5}
+
+/* Decision graphics use the site's existing paper, ink, and brass palette. */
+main[data-screen="outcome"]{max-width:62rem}
+.applicant-header{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;border-top:1px solid var(--brass);padding:.8rem 0 1.2rem;font:.95rem/1.5 system-ui,sans-serif}
+.decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.visual-panel{min-width:0;margin:0 0 1.5rem;padding:1.2rem;border:1px solid var(--rule)}
+.visual-panel>h2{margin:0 0 1.2rem;font-size:1.4rem}
+.visual-panel h3{font:600 .94rem/1.5 system-ui,sans-serif;margin:.4rem 0 .6rem}
+.time-stage{margin:0 0 1.4rem}
+.time-rail,.score-rail,.percent-rail{display:flex;position:relative;height:1.65rem;background:var(--wash);border:1px solid var(--rule)}
+.time-piece{display:grid;place-items:center;min-width:0;font:700 .8rem/1 system-ui,sans-serif}
+.tone-navy{background:var(--navy);color:var(--onnavy)}
+.tone-gold{background:var(--brass);color:var(--paper)}
+.tone-claret{background:var(--oxblood);color:var(--paper)}
+.tone-slate{background:var(--mute);color:var(--paper)}
+.time-unused{background:repeating-linear-gradient(135deg,var(--wash),var(--wash) 5px,var(--rule) 5px,var(--rule) 6px);color:var(--ink)}
+.chart-key{list-style:none;margin:.7rem 0 0;padding:0;font:.82rem/1.5 system-ui,sans-serif}
+.chart-key li{margin:.25rem 0;display:flex;align-items:baseline;gap:.5rem}
+.swatch{display:inline-block;width:.65rem;height:.65rem;flex:none;margin-right:.4rem}
+.chart-takeaway{font:600 1rem/1.6 system-ui,sans-serif;border-left:3px solid var(--brass);padding-left:.8rem}
+.score-total{display:flex;align-items:baseline;gap:.6rem;margin:.2rem 0 1rem;font-family:system-ui,sans-serif}
+.score-total strong{font-size:2.3rem;line-height:1.2}
+.score-total span{font-size:.85rem;color:var(--mute)}
+.score-stack{margin-top:1.7rem;height:2rem}
+.score-piece{display:block;height:100%;flex:none;border-right:1px solid var(--paper)}
+.admission-line{position:absolute;top:-.5rem;bottom:-.5rem;border-left:2px dashed var(--ink);z-index:1;pointer-events:none}
+.chart-scale{display:flex;justify-content:space-between;font:.72rem/1.4 system-ui,sans-serif;margin:.8rem 0 1.2rem;color:var(--mute)}
+.score-key{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem .8rem}
+.score-key dt{margin:0;font-size:.8rem;display:flex;align-items:center}
+.score-key dd{font-size:.8rem;font-variant-numeric:tabular-nums;margin:.15rem 0 0 1.05rem}
+.contrast-row{margin:1rem 0 1.6rem}
+.bar-label,.bar-foot{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font:.9rem/1.5 system-ui,sans-serif;margin:.5rem 0}
+.bar-label>b,.bar-label>span:last-child{font-variant-numeric:tabular-nums}
+.bar-foot{font-size:.8rem;color:var(--mute)}
+.score-fill{display:block;background:var(--navy);height:100%}
+.result-tag{font-weight:700;color:var(--ink)}
+.result-admit{color:var(--oxblood)}
+.comparison-stat{display:flex;align-items:baseline;gap:.7rem;font:1rem/1.5 system-ui,sans-serif;margin:.5rem 0 1.4rem}
+.comparison-stat strong{font-size:1.6rem;white-space:nowrap}
+.matched-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.35rem;font:.85rem/1.5 system-ui,sans-serif}
+.matched-table th,.matched-table td{padding:.7rem;border:1px solid var(--rule);vertical-align:middle;overflow-wrap:normal}
+.matched-table thead th,.matched-table tbody th{background:transparent;border:0;font-size:.8rem}
+.matched-table td{position:relative;text-align:center;background:var(--wash)}
+.matched-table .matched-own{outline:2px solid var(--oxblood);outline-offset:0}
+.matched-table .matched-admit{background:color-mix(in srgb,var(--brass) 22%,var(--paper))}
+.matched-table .matched-infeasible{background:repeating-linear-gradient(135deg,var(--paper),var(--paper) 5px,var(--wash) 5px,var(--wash) 7px)}
+.matched-score,.matched-result,.matched-warning,.you-marker{display:block}
+.matched-score{font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.matched-result{font-size:.75rem}
+.matched-warning{font-size:.7rem;margin-top:.3rem;color:var(--mute)}
+.you-marker{font-size:.7rem;color:var(--oxblood)}
+.evidence-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.evidence-tabs button{font-size:.85rem;padding:.55rem .8rem}
+.evidence-content{max-width:45rem}
+.data-bar{margin:1rem 0}
+.data-bar .percent-rail{height:.8rem}
+.percent-rail>span{display:block;height:100%;background:var(--navy)}
+.data-bar-highlight .percent-rail>span{background:var(--oxblood)}
+.profile-marker{display:inline-block;font-size:.7rem;margin-left:.6rem;padding:.05rem .35rem;border:1px solid var(--oxblood);color:var(--oxblood)}
+.data-bar .note{font-size:.75rem;margin:.2rem 0}
+.life-snapshot{border:1px solid var(--brass);padding:.7rem 1rem;margin:1rem 0 1.5rem;font:.85rem/1.6 system-ui,sans-serif}
+.life-snapshot summary{cursor:pointer;font-weight:700}
+.life-snapshot p{margin:.5rem 0}
+:root{--chart-a:#14264a;--chart-b:#b58c36;--chart-c:#7b1e2b;--chart-d:#69718a;--chart-on-a:#f7f3e6;--chart-on-b:#1a2236}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--chart-a:#83a6e0;--chart-b:#d9b25f;--chart-c:#e58b96;--chart-d:#a4abc0;--chart-on-a:#0f1a30;--chart-on-b:#0f1a30}}
+:root[data-theme="dark"]{--chart-a:#83a6e0;--chart-b:#d9b25f;--chart-c:#e58b96;--chart-d:#a4abc0;--chart-on-a:#0f1a30;--chart-on-b:#0f1a30}
+.tone-navy{background:var(--chart-a);color:var(--chart-on-a)}
+.tone-gold{background:var(--chart-b);color:var(--chart-on-b)}
+.tone-claret{background:var(--chart-c);color:var(--chart-on-a)}
+.tone-slate{background:var(--chart-d);color:var(--chart-on-a)}
+.score-fill,.percent-rail>span{background:var(--chart-a)}
+.data-bar-highlight .percent-rail>span{background:var(--chart-c)}
+.budget-context{margin-top:.7rem;font:.8rem/1.5 system-ui,sans-serif}
+.application-scope{font:600 1rem/1.5 system-ui,sans-serif;margin:-.5rem 0 1.3rem;color:var(--mute)}
+.selectivity-reference{padding:1rem 1.2rem;border:1px solid var(--brass);background:var(--wash);margin-bottom:1.3rem;display:grid;grid-template-columns:1fr 1.3fr;gap:.5rem 1.5rem;align-items:center}
+.selectivity-reference>div:first-child{font-family:system-ui,sans-serif}
+.selectivity-reference strong{display:block;font-size:1.8rem;line-height:1.2}
+.selectivity-reference>p,.selectivity-reference>.link{grid-column:1/-1;margin:.2rem 0}
+.selectivity-reference>.link{justify-self:start;font-size:.85rem}
+.admission-dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}
+.admission-dots span{aspect-ratio:1;border:1px solid var(--mute);border-radius:50%;background:var(--paper)}
+.admission-dots .admitted-dot{background:var(--chart-c);border-color:var(--chart-c)}
+
+.admission-dots .waitlisted-dot{background:var(--chart-b);border-color:var(--chart-b)}
+.pool-histogram{height:11rem;display:flex;align-items:flex-end;gap:2px;position:relative;border-bottom:1px solid var(--mute);margin:2.5rem 0 .5rem}
+.pool-column{flex:1;min-width:0;opacity:.85}
+.pool-admit{background:var(--chart-c)}.pool-wait{background:var(--chart-b)}.pool-other{background:var(--chart-d)}
+.pool-cutoff,.pool-you{position:absolute;top:0;bottom:0;pointer-events:none}
+.pool-cutoff{border-left:2px dashed var(--ink)}
+.pool-you{border-left:3px solid var(--chart-c);z-index:2}
+.pool-you b{position:absolute;top:-1.9rem;left:0;transform:translateX(-50%);background:var(--paper);border:1px solid var(--chart-c);padding:.1rem .4rem;font:700 .8rem/1.3 system-ui,sans-serif;color:var(--ink)}
+.pool-key{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-bottom:1rem}
+</style>
+</head>
+<body>
+  <a class="skip" href="#app">Skip to the experience</a>
+  <nav class="site-nav" aria-label="Project information">
+    <span>Earned?</span>
+    <button id="sources-button" type="button">Sources &amp; method</button>
+  </nav>
+  <main id="app"><p role="status">Loading the experience…</p></main>
+  <dialog id="card" aria-labelledby="card-title"></dialog>
+  <script>window.EARNED_DATA={"cards":[{"id":"M1","short":"Model rules","type":"Illustrative design","claim":"The simulation uses invented resource budgets and an additive score to make assumptions inspectable.","source":"Earned? illustrative simulation rules.","locator":"Starting wealth = min(5, 1 + education level + setting level); know-how = min(5, 1 + education level). Each stage has 3 time units.","limitation":"No variable measures innate talent, responsibility, human worth, or the full effects of schooling. A score breakdown is bookkeeping within this model, not a causal decomposition of real admissions.","url":null},{"id":"C2","short":"Chetty & Hendren: neighborhoods","type":"Empirical research","claim":"The authors report causal childhood-exposure effects of places on upward mobility.","source":"Chetty, Raj, and Nathaniel Hendren. 2018. “The Impacts of Neighborhoods on Intergenerational Mobility I: Childhood Exposure Effects.” Quarterly Journal of Economics 133(3): 1107–1162.","locator":"Authors’ Opportunity Insights research summary, opening description and sample.","limitation":"The study uses children in families moving across counties. It supplies no score weight for these illustrative settings and no individual admission probability.","url":"https://opportunityinsights.org/paper/neighborhoodsi/"},{"id":"C3","short":"Chetty et al.: college access","type":"Empirical research","claim":"Low- and middle-income students attend selective colleges at lower rates than richer students with the same test scores.","source":"Chetty, Raj, John N. Friedman, Emmanuel Saez, Nicholas Turner, and Danny Yagan. 2020. “Income Segregation and Intergenerational Mobility Across Colleges in the United States.” Quarterly Journal of Economics 135(3): 1567–1633.","locator":"Authors’ Opportunity Insights summary, first finding.","limitation":"Attendance combines application, admission, and enrollment decisions. Equal test scores do not establish equality in every relevant preparation measure; the study does not prove a particular applicant was discriminated against.","url":"https://opportunityinsights.org/paper/undermatching/"},{"id":"C4","short":"Reeves: opportunity hoarding","type":"Institutional diagnosis and moral argument","claim":"Reeves identifies exclusionary zoning, legacy preferences, and informal internships as mechanisms of opportunity hoarding.","source":"Reeves, Richard V. 2017. Dream Hoarders: How the American Upper Middle Class Is Leaving Everyone Else in the Dust, Why That Is a Problem, and What to Do about It. Brookings Institution Press.","locator":"Introduction and chapter 6, “Opportunity Hoarding”; also chapter 5, discussion of preparation and college entry.","limitation":"Reeves also emphasizes unequal preparation within meritocratic selection. His examples do not quantify the contribution of each mechanism to this illustrative decision.","url":null},{"id":"C6","short":"Fishkin: opportunity pluralism","type":"Conceptual and institutional argument","claim":"Fishkin proposes opening routes through and around bottlenecks so that one gate need not determine so many opportunities.","source":"Fishkin, Joseph. 2014. “From Bottlenecks to Opportunity Pluralism.” Brookings, April 30. Companion explanation of Bottlenecks: A New Theory of Equal Opportunity (Oxford University Press, 2014).","locator":"Opening discussion of the “big test”; “Loosening Bottlenecks”; “What’s the end goal?”","limitation":"The transfer guarantee proposed here applies the bottleneck idea. Its cost, feasibility, and effects would need to be evaluated.","url":"https://www.brookings.edu/articles/from-bottlenecks-to-opportunity-pluralism/"},{"id":"C7","short":"Rawls: fair opportunity","type":"Normative argument","claim":"Rawls’s fair equality of opportunity requires more than formal access: similarly endowed and motivated people should have similar prospects regardless of social class.","source":"Rawls, John. 1971. A Theory of Justice. Harvard University Press.","locator":"§12, pp. 73–74.","limitation":"The site’s conditional arguments simplify competing standards. Procedural consistency alone is not being attributed to Rawls, and fair equality of opportunity is not his entire theory of justice.","url":null},{"id":"C8","short":"Rawls and Sandel: moral desert","type":"Normative arguments","claim":"Rawls distinguishes moral desert from legitimate expectations under a just institutional scheme. Sandel challenges deserved market rewards and the meritocratic hubris encouraged by success.","source":"Rawls, John. 1971. A Theory of Justice, §17. Harvard University Press. Sandel, Michael J. 2020. The Tyranny of Merit: What’s Become of the Common Good?, chapter 1. Farrar, Straus and Giroux.","locator":"Rawls §17, printed pp. 101–104; Sandel ch. 1, printed pp. 24–25, discussion of talents, rewards, hubris, and humiliation.","limitation":"These critiques do not establish that every particular admission or rejection is undeserved. The site’s conditional desert principles are reconstructions, not quotations.","url":null},{"id":"C9","short":"Rawls: effort and moral arbitrariness","type":"Conceptual and empirical considerations","claim":"Rawls argues that even willingness to make an effort depends on family and social circumstances.","source":"Rawls, John. 1971. A Theory of Justice. Harvard University Press.","locator":"§12, p. 74; §17, p. 104.","limitation":"This is not a measured estimate of how much effort is caused by upbringing. Dependence on circumstances does not by itself settle what degree of control desert requires.","url":null},{"id":"C11","short":"Rawls: formal justice","type":"Conceptual and normative distinction","claim":"Rawls calls impartial and consistent administration of institutional rules formal justice, while distinguishing it from the substantive justice of those rules.","source":"Rawls, John. 1971. A Theory of Justice. Harvard University Press.","locator":"§10, pp. 58–59.","limitation":"Rawls expressly denies that treating similar cases similarly guarantees substantive justice. The argument that consistency is sufficient for fairness is a stronger position examined here, not his conclusion.","url":null},{"id":"C12","short":"Neighborhood statistics","type":"Descriptive population estimates","claim":"Englewood: median household income $31,397; 12.0% of adults age 25+ hold a bachelor’s degree or higher. Parma: $69,295 and 24.4%. Palo Alto: $231,101 and 82.3%.","source":"U.S. Census Bureau, 2020–2024 American Community Survey five-year estimates. Englewood: Chicago Metropolitan Agency for Planning, Community Data Snapshot, June 2026 release. Parma and Palo Alto: Census Bureau QuickFacts.","locator":"Englewood snapshot: Educational Attainment, p. 4, and Household Income, p. 6. QuickFacts: Education and Income & Poverty. Income figures are in 2024 dollars. Source links are listed in Sources & method.","limitation":"Englewood is a Chicago community area; Parma and Palo Alto are cities. These are survey estimates for different geographic units, not ZIP-code statistics or measures of individual families. Englewood’s 12.0% combines bachelor’s and graduate/professional degree shares. These figures do not determine the simulation’s budgets, score weights, or admission chances.","url":"https://cmap.illinois.gov/wp-content/uploads/dlm_uploads/Englewood.pdf"},{"id":"C13","short":"Princeton: preparation and family resources","type":"Voluntary student survey","claim":"Among Princeton Class of 2029 survey respondents, 17.05% reported private SAT/ACT tutoring, 15.84% a paid tutoring class, and 29.36% private application assistance. The highest parental education reported was a master’s or professional degree for 45.30% and a doctorate for 22.07%.","source":"The Daily Princetonian. 2025. Class of 2029 Frosh Survey: topline results and methodology.","locator":"Topline pp. 5 (parental education, n = 861), 7 (application assistance, n = 848), and 15 (test preparation, n = 827). Overall: 877 responses out of 1,408 invited, July 28–August 8, 2025. The results PDF is linked in Sources & method.","limitation":"This is a voluntary survey of entering students, not a census of admitted applicants. Tutoring responses can overlap; percentages must not be added. Application assistance excludes SAT/ACT tutoring, prep books, and unpaid help from family, peers, or teachers. Parental education is not a direct measure of know-how. No individual admission effect is established.","url":"https://projects.dailyprincetonian.com/frosh-survey-2029/about.html"},{"id":"C14","short":"Chetty, Deming, and Friedman: legacy preferences","type":"Empirical admissions research and counterfactual estimates","claim":"Figure V(c) reports admission rates of 36.4% for legacy applicants at a parent’s college, an estimated 11.7% for those applicants without legacy preference, and 9.3% for nonlegacy applicants at the reference college, with test-score adjustments.","source":"Chetty, Raj, David J. Deming, and John N. Friedman. Diversifying Society’s Leaders? The Determinants and Causal Effects of Admission to Highly Selective Private Colleges. August 2025 working-paper version.","locator":"Figure V(c), printed p. 104, PDF p. 105, and its notes. Data and sample definitions: §2, printed pp. 6–7.","limitation":"A selected sample of non-athlete, regular-decision applicants applying to multiple Ivy+ colleges, not a current Duke-specific estimate. Admissions records span subsets of years from 1998 through 2015. The 11.7% bar is modeled, not an observed rate under an implemented reform. Comparable scores are not identical applicants; these values do not calibrate the simulation.","url":"https://opportunityinsights.org/wp-content/uploads/2023/07/CollegeAdmissions_Paper.pdf"},{"id":"C15","short":"Duke: about 5% admitted","type":"University-reported admissions statistics","claim":"Duke reports a 5.2% overall acceptance rate for the Class of 2029. The site rounds this to about 5% for its visual reference.","source":"Duke Undergraduate Admissions. 2029 Class Profile. Published 2026.","locator":"Overall acceptance rate, upper admissions section of the one-page profile.","limitation":"This is the share of Duke applicants admitted in that cohort, not the chance for any particular applicant or the share admitted to at least one Ivy+ institution. It does not establish that Duke selects the top 5% on a single score. The simulation calibrates its own illustrative reference pool to a 5% admission band, not Duke’s actual selection process. Its 30% waitlist band is a design choice.","url":"https://admissions.duke.edu/wp-content/uploads/2026/02/2029ClassProfile.pdf"}],"model":{"site":{"centralQuestion":["When are opportunities fair?","Does an admission decision tell us what someone deserves?","What should institutions change?"],"tagline":"An interactive exploration of meritocracy, justice, and educational opportunity.","method":"The simulation uses illustrative rules and values to examine how opportunity is structured. These values do not estimate actual admissions chances."},"eduBins":[{"id":"hs","label":"High school or less","level":0,"desc":"Your parents’ highest level of schooling."},{"id":"some","label":"Some college","level":1,"desc":"Your parents started college; not all finished."},{"id":"ba","label":"Bachelor’s degree","level":2,"desc":"At least one parent finished a four-year degree."},{"id":"grad","label":"Graduate degree","level":3,"desc":"At least one parent holds an advanced degree."}],"areaBins":[{"id":"low","label":"Englewood, Chicago, Illinois","level":0,"desc":"Median household income: $31,397. Adults age 25+ with a bachelor’s degree or higher: 12.0%."},{"id":"mid","label":"Parma, Ohio","level":1,"desc":"Median household income: $69,295. Adults age 25+ with a bachelor’s degree or higher: 24.4%."},{"id":"high","label":"Palo Alto, California","level":2,"desc":"Median household income: $231,101. Adults age 25+ with a bachelor’s degree or higher: 82.3%."}],"weights":{"base":0,"parentEdu":0.02,"neighborhood":0.02,"early":0.2,"skill":0.25,"cred":0.12,"conn":0.06,"effort":0.2,"luck":1},"gate":{"admit":1.5996940946901832,"waitlist":1.1665890034642858},"weightsNote":"Your background affects both the resources you can spend and your final score. These are two ways advantage can enter the competition.","areaNote":"2020–2024 American Community Survey estimates; income is in 2024 dollars. Figures describe each area, not every household. The resources and score effects assigned here remain illustrative.","reference":{"admitted":0.05,"waitlisted":0.3,"notAdmitted":0.65,"scale":2.5,"pathCount":1782,"distribution":[{"base":0,"weight":0.006510416666666666},{"base":0.02,"weight":0.0035962301587301585},{"base":0.04,"weight":0.002964380196523054},{"base":0.06,"weight":0.0017951625094482235},{"base":0.08,"weight":0.003861961451247166},{"base":0.1,"weight":0.003944633408919124},{"base":0.12,"weight":0.008417776832955403},{"base":0.14,"weight":0.01279939058956916},{"base":0.16,"weight":0.00921792328042328},{"base":0.18,"weight":0.004653250188964475},{"base":0.2,"weight":0.02248972505668936},{"base":0.22,"weight":0.01925075585789872},{"base":0.24,"weight":0.018766534391534397},{"base":0.25,"weight":0.006510416666666666},{"base":0.26,"weight":0.01417528817082388},{"base":0.27,"weight":0.0035962301587301585},{"base":0.28,"weight":0.01525592876039304},{"base":0.29,"weight":0.002964380196523054},{"base":0.3,"weight":0.016239134542705973},{"base":0.31,"weight":0.0017951625094482235},{"base":0.32,"weight":0.021574428382464116},{"base":0.33,"weight":0.003861961451247166},{"base":0.34,"weight":0.024890164399093008},{"base":0.35,"weight":0.003944633408919124},{"base":0.36,"weight":0.02377999811035529},{"base":0.37,"weight":0.008417776832955403},{"base":0.38,"weight":0.01429634353741496},{"base":0.39,"weight":0.01279939058956916},{"base":0.4,"weight":0.022587159863945605},{"base":0.41,"weight":0.00921792328042328},{"base":0.42,"weight":0.023543792517006817},{"base":0.43,"weight":0.004653250188964475},{"base":0.44,"weight":0.02826199924414212},{"base":0.45,"weight":0.02248972505668936},{"base":0.46,"weight":0.02398372543461831},{"base":0.47,"weight":0.017762660619803482},{"base":0.48,"weight":0.01614169973544973},{"base":0.49,"weight":0.01678240740740741},{"base":0.5,"weight":0.018931878306878324},{"base":0.51,"weight":0.012191161186696896},{"base":0.52,"weight":0.02151832955404385},{"base":0.53,"weight":0.014263865268329548},{"base":0.54,"weight":0.014004039115646254},{"base":0.55,"weight":0.016239134542705973},{"base":0.56,"weight":0.01555413832199546},{"base":0.57,"weight":0.021574428382464116},{"base":0.58,"weight":0.012495275888133029},{"base":0.59,"weight":0.024394132653061257},{"base":0.6,"weight":0.009938350340136052},{"base":0.61,"weight":0.0217958711262283},{"base":0.62,"weight":0.00895219198790627},{"base":0.63,"weight":0.012312216553287977},{"base":0.64,"weight":0.012459845049130763},{"base":0.65,"weight":0.021595096371882113},{"base":0.66,"weight":0.015359268707482991},{"base":0.67,"weight":0.0200715702947846},{"base":0.68,"weight":0.006519274376417233},{"base":0.69,"weight":0.02330168178382466},{"base":0.7,"weight":0.006637377173091458},{"base":0.71,"weight":0.018031344482237345},{"base":0.72,"weight":0.008361678004535146},{"base":0.73,"weight":0.013165509259259254},{"base":0.74,"weight":0.0021967120181405893},{"base":0.75,"weight":0.018931878306878324},{"base":0.76,"weight":0.001558956916099773},{"base":0.77,"weight":0.02151832955404385},{"base":0.78,"weight":0.0028521825396825395},{"base":0.79,"weight":0.013508007369614508},{"base":0.8,"weight":0.002834467120181406},{"base":0.81,"weight":0.012577947845804984},{"base":0.82,"weight":0.001062925170068027},{"base":0.83,"weight":0.008527021919879061},{"base":0.85,"weight":0.007954223356009068},{"base":0.86,"weight":0.003755668934240363},{"base":0.87,"weight":0.0069680650037792875},{"base":0.88,"weight":0.0017715419501133786},{"base":0.89,"weight":0.009483654572940287},{"base":0.91,"weight":0.009406887755102039},{"base":0.93,"weight":0.003543083900226758},{"base":0.95,"weight":0.006637377173091458},{"base":0.97,"weight":0.008361678004535146},{"base":0.99,"weight":0.0021967120181405893},{"base":1.01,"weight":0.0005668934240362812},{"base":1.03,"weight":0.0008680555555555555},{"base":1.05,"weight":0.0018424036281179136},{"base":1.07,"weight":0.001062925170068027},{"base":1.11,"weight":0.0017715419501133786},{"base":1.13,"weight":0.0007794784580498865}],"method":"Each of the 12 starting backgrounds has equal weight. At each stage, every affordable combination of activities, including no activities, is equally likely. Luck is uniform from 0 to 1. The reference distribution is calculated exactly and stays fixed during a visit. These assumptions do not estimate the composition or behavior of real applicants.","profiles":[{"edu":"hs","area":"low","admitted":0.006288238163727089,"bestScoreLimit":1.65},{"edu":"hs","area":"mid","admitted":0.016136767934192983,"bestScoreLimit":1.79},{"edu":"hs","area":"high","admitted":0.03886471449118128,"bestScoreLimit":1.89},{"edu":"some","area":"low","admitted":0.020486628783464033,"bestScoreLimit":1.8499999999999999},{"edu":"some","area":"mid","admitted":0.04842577873475417,"bestScoreLimit":1.95},{"edu":"some","area":"high","admitted":0.05896361736289774,"bestScoreLimit":1.97},{"edu":"ba","area":"low","admitted":0.04801359398443856,"bestScoreLimit":1.95},{"edu":"ba","area":"mid","admitted":0.05747119716230312,"bestScoreLimit":1.97},{"edu":"ba","area":"high","admitted":0.07886035497189486,"bestScoreLimit":2.11},{"edu":"grad","area":"low","admitted":0.05981121344688212,"bestScoreLimit":2.0300000000000002},{"edu":"grad","area":"mid","admitted":0.07829504918130549,"bestScoreLimit":2.11},{"edu":"grad","area":"high","admitted":0.08838284578296024,"bestScoreLimit":2.13}]}},"premises":{"verdicts":[{"id":"fair","question":"Was this admissions process fair?","scope":"Does formal justice suffice to justify an admissions procedure, or does justice also require fair equality of opportunity?","arguments":[{"id":"procedure_yes","label":"Formal justice: procedural impartiality","position":"yes","premises":[{"id":"P1","kind":"normative","text":"Participants are owed impartial and consistent application of publicly announced institutional rules.","cards":["C11"],"sourceContext":"Rawls, A Theory of Justice, §10: formal justice.","feedbackLabel":"consistent rule application as a requirement of justice"},{"id":"P2","kind":"normative","text":"For judging this procedure, consistent application of those rules is sufficient for fairness, even when background opportunities are unequal.","cards":["C11","C7"],"sourceContext":"A defense of procedural sufficiency. Rawls distinguishes formal justice from substantive justice; he does not endorse this stronger conclusion.","feedbackLabel":"consistent rule application as sufficient for fairness"}],"conclusion":"Given the consistent application of its rules, the admissions procedure was fair on this account.","limit":"The dispute is whether formal justice is sufficient, not whether the model followed its rules.","given":{"text":"The model applied the same published scoring formula and admission thresholds to every profile.","cards":["M1"]},"conclusionLead":"The procedural-impartiality argument concludes"},{"id":"opportunity_no","label":"Rawls: fair equality of opportunity","position":"no","premises":[{"id":"F1","kind":"normative","text":"A just selection system must give similarly talented and motivated people comparable prospects regardless of their social class.","cards":["C7"],"sourceContext":"Rawls, A Theory of Justice, §12: fair equality of opportunity.","feedbackLabel":"fair equality of opportunity as a requirement of justice"},{"id":"F2","kind":"normative","text":"An admissions rule that assigns an independent advantage to family background fails this requirement, even if the rule is applied consistently.","cards":["C7","C4"],"sourceContext":"An application of fair equality of opportunity to this case; Reeves connects family advantage to educational sorting.","application":true,"feedbackLabel":"the judgment that an independent background advantage violates that requirement"}],"conclusion":"Given the independent advantage assigned to background, this admissions process failed fair equality of opportunity.","limit":"Equal treatment under a rule and a just distribution of opportunity are distinct standards.","given":{"text":"Parental education and local opportunities affected both preparation resources and the admissions score.","cards":["M1"]},"conclusionLead":"This application of Rawls’s fair equality of opportunity concludes"}]},{"id":"deserved","question":"Did you fully deserve this particular admission decision?","scope":"Assess full moral desert for the decision you received. Rawls distinguishes moral desert from legitimate expectations under just institutions; Sandel questions whether merit can justify the rewards attached to success.","arguments":[{"id":"desert_yes","label":"Moral desert: a responsibility-based reply","position":"yes","premises":[{"id":"D1","kind":"normative","text":"People can be morally responsible for their choices without having chosen every circumstance that shaped their agency.","cards":["C9"],"sourceContext":"A reconstructed reply to Rawls’s argument about the social circumstances of effort.","feedbackLabel":"responsibility without control over every circumstance of one’s agency"},{"id":"D2","kind":"normative","text":"A decision that gives morally appropriate weight to responsible choices can be fully deserved despite other influences.","cards":["C8","C9"],"sourceContext":"This defense of desert challenges the luck critique; it is not attributed to Rawls or Sandel.","feedbackLabel":"the possibility of full desert despite other influences"},{"id":"D3","kind":"normative","text":"For this decision, the published rule gives sufficient moral weight to responsible choice to ground full desert.","cards":["C8"],"sourceContext":"An evaluative application of D2. Whether the rule meets that standard is part of the disagreement.","application":true,"feedbackLabel":"the judgment that this rule gives responsible choice enough moral weight to ground full desert"}],"conclusion":"The recipient can claim full moral desert for this admission decision, given the argument’s judgments about agency and the rule.","limit":"Participation under a published rule alone does not establish moral desert. This defense also needs D3.","given":{"text":"The model counted your selected activities alongside unchosen background and a random luck draw.","cards":["M1"]},"conclusionLead":"The responsibility-based reply to the luck critique concludes"},{"id":"desert_no","label":"Rawls and Sandel: moral arbitrariness and desert","position":"no","premises":[{"id":"D1","kind":"normative","text":"Unchosen talents and social advantages do not, by themselves, establish a claim of moral desert.","cards":["C8","C9"],"sourceContext":"Rawls, A Theory of Justice, §§12 and 17; Sandel, The Tyranny of Merit, chapter 1.","feedbackLabel":"the principle that unchosen talents and social advantages alone do not establish desert"},{"id":"D2","kind":"normative","text":"Full desert for this decision requires a moral justification beyond those unchosen advantages; a score combining them with chosen activities does not, by itself, provide that justification.","cards":["C8","C9"],"sourceContext":"An application of the critique to this decision. Legitimate expectations and recognition for effort remain separate questions.","feedbackLabel":"the judgment that this score alone does not provide the additional justification full desert requires"}],"conclusion":"The admissions score alone does not justify a claim that the recipient fully deserved this decision.","limit":"This rejects the score as a sufficient justification of full desert. It does not establish that the decision was undeserved on every possible account.","given":{"text":"The admissions score included circumstances you did not choose. The model does not establish that its weights measure moral merit.","cards":["M1"]},"acceptanceNote":"You accept that the score alone does not establish full desert. A Yes answer therefore needs an additional moral justification, such as the responsibility argument.","conclusionLead":"This application of Rawls and Sandel’s critique concludes"}]}]},"lenses":{"map":{"yes_yes":{"title":"Fair process; a fully deserved decision","text":"You consider the process fair and the decision fully deserved. Each claim needs its own justification: fair rules alone do not establish moral desert."},"yes_no":{"title":"Fair process; no full claim of desert","text":"You distinguish a fair process from a fully deserved decision. Accepting the rules does not mean that the result is entirely to your credit."},"no_yes":{"title":"Unfair process; a fully deserved decision","text":"You consider the process unfair but the decision you received fully deserved. How would you justify that decision despite the unfair process?"},"no_no":{"title":"Unfair process; no full claim of desert","text":"You consider the process unfair and do not see the decision as fully deserved. These are separate judgments; unequal resources alone do not establish either conclusion."},"uncertain":{"title":"An open judgement","text":"You haven’t reached a conclusion on one or both questions. Which points do you want to think through further?"}},"commitments":{"procedure_yes":{"cases":[{"when":{"P1":"accept","P2":"reject"},"text":"You accept impartial application of the rules as a requirement of justice, but reject the claim that it is sufficient. Your objection concerns what fairness requires beyond consistent treatment."}],"premises":{"P1":{"accept":"You accept impartial and consistent application of public rules as a requirement of justice.","reject":"You reject impartial rule application as a requirement in the form stated here. That does not tell us which exceptions you would justify.","unsure":"You have not settled whether impartial rule application is required in the form stated here."},"P2":{"accept":"For this procedure, you regard consistent application as sufficient for fairness despite unequal background opportunities.","reject":"You reject consistency alone as a sufficient justification of fairness.","unsure":"You remain unsure whether consistency is enough to establish fairness."}}},"opportunity_no":{"cases":[{"when":{"F1":"accept","F2":"reject"},"text":"You accept fair equality of opportunity, but reject this application of it to the background advantage in the model. You disagree with the argument’s assessment of the rule, rather than its general principle."}],"premises":{"F1":{"accept":"You accept that similarly talented and motivated people should have comparable prospects regardless of social class.","reject":"You reject fair equality of opportunity as a requirement in the form stated here. This does not establish that you reject every concern about unequal opportunity.","unsure":"You remain unsure whether fair equality of opportunity is the right standard for judging this procedure."},"F2":{"accept":"You judge the independent advantage assigned to family background to violate that standard.","reject":"You reject the claim that the model’s background advantage violates that standard.","unsure":"You are unsure whether the model’s background advantage violates that standard."}}},"desert_yes":{"cases":[{"when":{"D1":"accept","D2":"accept","D3":"reject"},"text":"You accept that people can be responsible for choices shaped by circumstances, and that appropriately weighted choices can ground desert. You reject the claim that this admissions rule meets that standard. Your objection concerns how the institution rewards choice."}],"premises":{"D1":{"accept":"You accept moral responsibility for choices even when people did not choose every circumstance shaping their agency.","reject":"You reject the account of responsibility offered here; the argument does not establish what degree of control you would require.","unsure":"You are unsure whether responsibility can survive the unchosen circumstances that shape agency."},"D2":{"accept":"You accept that a decision can be fully deserved when it gives responsible choice morally appropriate weight.","reject":"You reject that proposed basis for full desert.","unsure":"You are unsure whether appropriately rewarding responsible choice is enough for full desert."},"D3":{"accept":"You judge this rule to give responsible choice enough moral weight to ground full desert.","reject":"You reject the claim that this rule gives responsible choice enough moral weight to ground full desert.","unsure":"You are unsure whether this rule gives responsible choice enough moral weight to ground full desert."}}},"desert_no":{"cases":[{"when":{"D1":"accept","D2":"accept"},"text":"You accept that unchosen advantages do not by themselves establish moral desert and that this score does not supply a sufficient justification. This leaves open whether some further argument could justify desert; it does not establish that the decision was undeserved."}],"premises":{"D1":{"accept":"You accept that unchosen talents and social advantages do not, by themselves, establish moral desert.","reject":"You reject the claim that unchosen talents and advantages cannot, by themselves, ground desert. That does not identify which of them you would count as deserving.","unsure":"You are unsure whether unchosen talents or advantages can ground moral desert."},"D2":{"accept":"You accept that the score alone does not provide the additional justification full desert requires.","reject":"You reject the claim that this score fails to provide the justification full desert requires.","unsure":"You are unsure whether the score supplies enough justification for full desert."}}}},"followups":[{"id":"rules-and-preparation","when":{"fair.procedure_yes.P1":"accept","fair.procedure_yes.P2":"reject"},"prompt":"Would removing the direct background bonus address your concern, or would unequal opportunities to prepare remain a problem?","options":[{"id":"bonus","label":"Removing the bonus would address it","text":"Your concern here is with the selection rule. Removing the direct bonus would leave differences in preparation, which you would need a separate reason to criticize."},{"id":"preparation","label":"Unequal preparation would still matter","text":"Your concern extends to the conditions under which applicants prepare. This connects to Rawls’s fair equality of opportunity, which asks about prospects across social classes as well as the administration of rules."},{"id":"unsure","label":"Unsure","text":"The distinction is between changing how applicants are scored and changing their opportunities to prepare. Rejecting consistency as sufficient does not yet settle which changes justice requires."}],"cards":["C11","C7"]},{"id":"applying-opportunity","when":{"fair.opportunity_no.F1":"accept","fair.opportunity_no.F2":"reject"},"prompt":"What leads you to reject this application of fair equality of opportunity?","options":[{"id":"scope","label":"I question how the principle applies to this model","text":"You accept the general principle but question what would count as violating it here. That calls for a clearer account of how an admissions rule should respond to background advantage."},{"id":"prospects","label":"The model does not establish comparable prospects","text":"You distinguish a direct score advantage from a complete assessment of people’s prospects. The model includes no measure of comparable talent or motivation, which limits its application of Rawls’s standard."},{"id":"other","label":"My objection is different","text":"Your rejection alone does not tell us why you disagree. The important distinction remains between accepting a principle and accepting the argument’s application of it."},{"id":"unsure","label":"Unsure","text":"You can accept fair equality of opportunity while remaining unsure what it requires of this particular rule. The principle and its application need separate defenses."}],"cards":["C7","M1"]},{"id":"responsibility-and-weight","when":{"deserved.desert_yes.D1":"accept","deserved.desert_yes.D2":"accept","deserved.desert_yes.D3":"reject"},"prompt":"What would a stronger justification of this rule need to show?","options":[{"id":"weight","label":"That responsible choices receive appropriate weight","text":"Your objection concerns the moral justification of the weights. The score’s arithmetic cannot establish that its balance between choice and circumstance is deserved."},{"id":"agency","label":"That the activities reflect meaningful choices","text":"Your objection concerns the application of responsibility to these activities. A chosen option does not, by itself, show how much control or opportunity the person had."},{"id":"both","label":"Both","text":"You would need an account of responsible agency and an account of how institutions should reward it. Neither follows from the score alone."},{"id":"unsure","label":"Unsure","text":"You accept responsibility and its possible relevance to desert, but have not settled what would justify applying those principles to this rule."}],"cards":["C8","C9","M1"]},{"id":"two-fairness-standards","when":{"fair.procedure_yes.P2":"accept","fair.opportunity_no.F1":"accept","fair.opportunity_no.F2":"accept"},"prompt":"How do you understand the relationship between the two standards of fairness you accepted?","options":[{"id":"different","label":"They assess different aspects of the process","text":"You distinguish impartial administration from fair opportunity. To sustain both assessments, you would need to explain the scope of each and which governs your overall judgment."},{"id":"reconsider","label":"I would reconsider one of my answers","text":"Accepting procedural consistency as sufficient while judging the same process to fail a requirement of justice creates a tension if both claims concern the same sense of fairness. You can revisit either argument."},{"id":"unsure","label":"Unsure","text":"The question is whether the standards concern different aspects of justice or make competing claims about the same procedure. Different standards do not automatically amount to a contradiction."}],"cards":["C11","C7"]},{"id":"desert-and-justification","when":{"deserved.desert_no.D1":"accept","deserved.desert_no.D2":"accept","deserved.revised":"yes"},"prompt":"You judge the decision fully deserved while accepting that the score alone does not establish desert. What further reason supports your judgment?","options":[{"id":"responsibility","label":"The argument from responsible choice","text":"That is a possible further justification. Its force depends on the responsibility premises and whether the rule gives responsible choices morally appropriate weight."},{"id":"other","label":"A reason beyond either offered argument","text":"The offered arguments do not exhaust the possible reasons for your judgment. A further defense would need to explain why this particular decision was deserved."},{"id":"reconsider","label":"I would reconsider my judgment","text":"Questioning a justification is different from establishing the opposite conclusion. You can revisit the desert question to decide whether your answer should be No or Unsure."},{"id":"unsure","label":"Unsure","text":"Your Yes answer needs a further moral justification. Accepting the critique leaves that task open; it does not prove that your judgment must be false."}],"cards":["C8","C9"]},{"id":"procedural-sufficiency","when":{"fair.procedure_yes.P2":"accept"},"prompt":"Would consistent application still make a procedure fair if its published rule explicitly favored applicants with family connections?","options":[{"id":"yes","label":"Yes","text":"You extend procedural sufficiency to this case as well. You would need to defend why the content of the rule does not defeat that justification of fairness."},{"id":"no","label":"No","text":"You place a limit on procedural sufficiency: the content of some rules matters to fairness even when they are applied consistently. The next task is to explain where that limit lies."},{"id":"unsure","label":"Unsure","text":"Rawls’s distinction helps identify the issue: consistent administration and the substantive justice of a rule are separate questions."}],"cards":["C11","C7"]},{"id":"open-question","when":{},"prompt":"Which part of the assessment would you most want to examine further?","options":[{"id":"principle","label":"The moral principles","text":"This calls for examining why a principle should govern the decision: for example, why fair opportunity or responsible choice carries moral weight. More facts alone cannot supply that justification."},{"id":"application","label":"How the principles apply to this case","text":"You can agree with a principle while questioning its application. The task is to identify which features of the case are morally relevant and whether the model represents them adequately."},{"id":"inference","label":"Whether the conclusions follow","text":"This concerns the inference from the givens and premises. Agreement with a conclusion does not establish validity; rejecting a premise does not by itself refute the conclusion."},{"id":"unsure","label":"Unsure","text":"A useful starting point is to distinguish disagreement with a principle, uncertainty about the case, and doubt about the inference. These call for different kinds of further argument."}],"cards":["C7","C8"],"context":"Your responses do not select one of the more specific follow-ups. This question distinguishes the kinds of reasons you might want to examine."}]},"rounds":[{"title":"Ages 0 to 5","text":"During your early years, your caregivers decide how to spend their time and resources. They can read with you at home, pay for preschool and enrichment, or take on extra work. An extra shift can help pay for enrichment.","cards":["M1"],"choices":[{"id":"read","label":"Spend time reading together","desc":"Make time at home for books, conversation, and learning together.","cost":{"time":2},"fx":{"early":1}},{"id":"enrich","label":"Enroll in preschool and enrichment classes","desc":"Pay for a preschool program and activities that support early learning.","cost":{"time":1,"money":3},"fx":{"early":1}},{"id":"shift","label":"A parent takes on extra work","desc":"Spend more time at work to build up the family’s resources.","cost":{"time":2},"gain":{"money":2},"fx":{}}]},{"title":"Ages 6 to 17","text":"As you move through school, you have to decide where to focus your time: classes, extracurriculars, or a prestigious internship made possible by family connections.","cards":["C4","M1"],"choices":[{"id":"grades","label":"Focus on excelling in classes","desc":"Spend more time studying, understanding the material, and doing well academically.","cost":{"time":2},"fx":{"skill":1}},{"id":"creds","label":"Develop your extracurricular interests","desc":"Build your skills and take on a larger role in the activities you care about.","cost":{"time":1,"money":2,"know":1},"fx":{"cred":1}},{"id":"conn","label":"Prestigious internship through family connections","desc":"Use your family’s network to secure an internship that strengthens your application.","cost":{"time":1,"know":2},"fx":{"conn":1}}]},{"title":"Senior year","text":"Applications are coming up! How will you prepare for a highly selective Ivy+ college? Choose as many or as few activities as you’d like.","cards":["C3","C6","M1"],"choices":[{"id":"essay","label":"Spend more time on your application essays","desc":"Work through drafts and revisions to write essays that reflect your interests and experiences.","cost":{"time":2},"fx":{"effort":1}},{"id":"prep","label":"Sign up for test prep","desc":"Take a paid course to prepare for college admissions tests.","cost":{"time":1,"money":2},"fx":{"cred":1}},{"id":"vouch","label":"Ask a family connection to put in a good word","desc":"Have someone in your family’s network reach out to the college on your behalf.","cost":{"time":1,"know":2},"fx":{"conn":1}}]}],"closing":{"title":"Opportunity pluralism","thesis":"The discussion of fairness and moral desert raises a further question: how much should one admissions decision determine a person’s later opportunities? Drawing on Fishkin’s opportunity pluralism, I argue that institutions should create additional routes into higher education, so that an early rejection carries less weight in shaping someone’s future.","proposal":"A funded community-college transfer guarantee","intro":"I propose a funded community-college transfer guarantee, through which students who complete an agreed curriculum would be able to enter a participating public university with their credits recognized. This would give students another opportunity to demonstrate their preparation at a later stage in their education.","design":[{"title":"Who would be eligible?","text":"Any student who completes the published curriculum at a participating community college would be eligible, including students whose earlier applications were unsuccessful and those returning to education later in life."},{"title":"How would it work?","text":"The state higher-education authority would establish credit agreements and fund the additional university places and advising. Participating public universities would then admit students who meet the published requirements. Through this arrangement, students would have a place available to them when they complete the curriculum."},{"title":"What would the guarantee cover?","text":"Students would be guaranteed a place within the participating university network, with their agreed credits carried forward. While this would not guarantee entry to every campus or major, any restrictions would need to be clearly stated when students enter the program."},{"title":"What support would students need?","text":"Tuition and living-cost support, advising, part-time options, and sufficient course availability would need to be included. As Rawls’s distinction between formal access and fair equality of opportunity helps us see, opening a route does little to address unequal opportunity if students lack the resources to pursue it."},{"title":"What academic standards would remain?","text":"Universities would retain prerequisites and achievement requirements that serve a justified educational purpose, while providing students with the support needed to meet them. I would therefore preserve requirements that genuinely prepare students for further study as part of widening access."},{"title":"How would it be funded and evaluated?","text":"State funding would cover teaching, additional university places, advising, and student support. Evaluation would compare costs, completion rates, credit loss, and student debt across backgrounds and against a credible comparison group, to assess whether the route actually improves students’ opportunities."}],"argument":[{"label":"Institutional responsibility","text":"Where institutions can reduce an avoidable educational bottleneck at a defensible cost, while preserving justified academic standards, I argue that they have a responsibility to develop and test ways of doing so."},{"label":"The case for a transfer guarantee","text":"A funded transfer route could reduce the importance of an early admissions decision by allowing students to demonstrate their preparation later on. Agreed credits and student support would help make that opportunity accessible, although the proposal’s costs and effects would still need to be established."},{"label":"My recommendation","text":"I therefore propose testing this guarantee through a pilot with a credible funding and capacity plan. Expansion would depend on whether the evidence shows that its benefits justify its costs."}],"objections":[{"id":"tracking","title":"Does this create a lower-status track?","objection":"Wealthier students could continue to secure places at prestigious campuses and in selective majors, while transfer students are concentrated in a separate, lower-status route.","reply":"This is a significant concern, since a second route could reproduce the same hierarchy it is intended to address. Students should retain access to direct admission. Universities should publish transfer criteria for selective programs and give transfer students equal access to campus support. Evaluating where transfer students end up would therefore be as important as counting how many enter. If the program preserves exclusion or causes students to lose credits, I would argue for revising its design."},{"id":"funding","title":"How should this be weighed against other priorities?","objection":"Funding additional places and student support could come at the expense of earlier education or aid for students entering university directly.","reply":"Although Fishkin’s account gives us a reason to reduce bottlenecks, it does not establish that this particular proposal should take priority over other uses of public funding. I would therefore compare a costed pilot with alternatives such as earlier educational support and direct-admission aid. The case for expansion would depend on what that comparison shows."},{"id":"standards","title":"Could universities maintain standards and capacity?","objection":"A transfer guarantee could leave universities without enough course places, limit access to desired majors, or create pressure to lower academic requirements.","reply":"The additional places and courses would need to be funded in advance, with program limits clearly stated and justified preparation requirements retained. Otherwise, students could fulfill every stated condition and still be unable to continue their education. A guarantee that fails at this point would leave the central problem unresolved."}],"sources":["C6","C7","C4"]},"bibliography":[{"title":"Rawls · Justice, opportunity, and desert","citation":"Rawls, John. 1971. A Theory of Justice. Harvard University Press.","locator":"§10, pp. 58–59; §12, pp. 73–74; §17, pp. 101–104.","use":"Formal justice and substantive justice; fair equality of opportunity; the moral arbitrariness of talent and effort; moral desert and legitimate expectations under just institutions.","url":null},{"title":"Sandel · The critique of meritocracy","citation":"Sandel, Michael J. 2020. The Tyranny of Merit: What’s Become of the Common Good? Farrar, Straus and Giroux.","locator":"Chapter 1, especially pp. 24–25.","use":"The relation between talent, deserved rewards, and the hubris and humiliation encouraged by meritocratic judgments.","url":null},{"title":"Reeves · Opportunity hoarding","citation":"Reeves, Richard V. 2017. Dream Hoarders: How the American Upper Middle Class Is Leaving Everyone Else in the Dust, Why That Is a Problem, and What to Do about It. Brookings Institution Press.","locator":"Introduction and chapter 6, “Opportunity Hoarding”; also chapter 5, discussion of preparation and college entry.","use":"How family advantages, informal internships, and selective educational opportunities can reinforce one another.","url":null},{"title":"Fishkin · Bottlenecks","citation":"Fishkin, Joseph. 2014. Bottlenecks: A New Theory of Equal Opportunity. Oxford University Press.","locator":"The course framework of bottlenecks and opportunity pluralism.","use":"The broader framework for considering multiple routes to valued opportunities. The specific account used here draws on Fishkin’s companion essay below.","url":null},{"title":"Fishkin · Opportunity pluralism","citation":"Fishkin, Joseph. 2014. “From Bottlenecks to Opportunity Pluralism.” Brookings, April 30.","locator":"Opening discussion of the “big test”; “Loosening Bottlenecks”; “What’s the end goal?”","use":"Opening routes through and around bottlenecks, so that a single early decision matters less. This informs the project’s transfer-route proposal.","url":"https://www.brookings.edu/articles/from-bottlenecks-to-opportunity-pluralism/"},{"title":"Chetty and Hendren · Neighborhood effects","citation":"Chetty, Raj, and Nathaniel Hendren. 2018. “The Impacts of Neighborhoods on Intergenerational Mobility I: Childhood Exposure Effects.” Quarterly Journal of Economics 133(3): 1107–1162.","locator":"Authors’ Opportunity Insights research summary, opening description and sample.","use":"Research on childhood exposure to places and later upward mobility. It does not supply the resources or score weights assigned to the three locations in this simulation.","url":"https://opportunityinsights.org/paper/neighborhoodsi/"},{"title":"Chetty and colleagues · College access","citation":"Chetty, Raj, John N. Friedman, Emmanuel Saez, Nicholas Turner, and Danny Yagan. 2020. “Income Segregation and Intergenerational Mobility Across Colleges in the United States.” Quarterly Journal of Economics 135(3): 1567–1633.","locator":"Authors’ Opportunity Insights summary, first finding.","use":"Research on income differences in selective-college attendance, including among students with similar test scores. Attendance includes application, admission, and enrollment decisions.","url":"https://opportunityinsights.org/paper/undermatching/"},{"title":"CMAP · Englewood statistics","citation":"Chicago Metropolitan Agency for Planning. 2026. Community Data Snapshot: Englewood. June release.","locator":"2020–2024 ACS five-year estimates; Educational Attainment, p. 4; Household Income, p. 6.","use":"Median household income and adult educational attainment for the Englewood community area. Bachelor’s and graduate/professional shares are added to report bachelor’s degree or higher.","url":"https://cmap.illinois.gov/wp-content/uploads/dlm_uploads/Englewood.pdf"},{"title":"U.S. Census Bureau · Parma statistics","citation":"U.S. Census Bureau. QuickFacts: Parma city, Ohio.","locator":"2020–2024 ACS five-year estimates; Education and Income & Poverty.","use":"Median household income and the percentage of adults age 25+ with a bachelor’s degree or higher.","url":"https://www.census.gov/quickfacts/fact/table/parmacityohio/IPE120224"},{"title":"U.S. Census Bureau · Palo Alto statistics","citation":"U.S. Census Bureau. QuickFacts: Palo Alto city, California.","locator":"2020–2024 ACS five-year estimates; Education and Income & Poverty.","use":"Median household income and the percentage of adults age 25+ with a bachelor’s degree or higher.","url":"https://www.census.gov/quickfacts/fact/table/paloaltocitycalifornia/HSD410224"},{"title":"The Daily Princetonian · Preparation and family resources","citation":"The Daily Princetonian. 2025. Class of 2029 Frosh Survey: topline results and methodology.","locator":"Topline pp. 5 (parental education, n = 861), 7 (application assistance, n = 848), and 15 (test preparation, n = 827). Overall: 877 responses out of 1,408 invited, July 28–August 8, 2025. The results PDF is linked in Sources & method.","use":"Real-data context for tutoring, private application assistance, and parental education. Shares describe respondents to a voluntary entering-student survey.","url":"https://drive.google.com/file/d/1GFdTUI1XRZe0AkJs-x6r_yy4cwPP8itq/view"},{"title":"The Daily Princetonian · Survey methodology","citation":"The Daily Princetonian. 2025. Class of 2029 Frosh Survey: About.","locator":"Survey dates, response rate, optional questions, and limitations.","use":"Documents the denominators and scope of the real-data comparisons.","url":"https://projects.dailyprincetonian.com/frosh-survey-2029/about.html"},{"title":"Chetty, Deming, and Friedman · Legacy preferences","citation":"Chetty, Raj, David J. Deming, and John N. Friedman. Diversifying Society’s Leaders? The Determinants and Causal Effects of Admission to Highly Selective Private Colleges. August 2025 working-paper version.","locator":"Figure V(c), printed p. 104, PDF p. 105, and its notes. Data and sample definitions: §2, printed pp. 6–7.","use":"A selected-sample comparison of observed admissions and estimated admission without legacy preference. The study informs the institutional question; its estimates are not personal admission probabilities.","url":"https://opportunityinsights.org/wp-content/uploads/2023/07/CollegeAdmissions_Paper.pdf"},{"title":"Duke · Ivy+ admission selectivity","citation":"Duke Undergraduate Admissions. 2029 Class Profile. Published 2026.","locator":"Overall acceptance rate, upper admissions section of the one-page profile.","use":"Duke’s 5.2% rate supplies the real-world reference for the simulation’s 5% admission band. The model’s applicant pool, weights, and 30% waitlist band are illustrative; they do not reproduce Duke’s selection process.","url":"https://admissions.duke.edu/wp-content/uploads/2026/02/2029ClassProfile.pdf"}],"context":{"survey":{"title":"Princeton, Class of 2029","population":"Daily Princetonian survey respondents, summer 2025","method":"877 students responded, about 62% of those invited. Questions were optional; each chart reports its own respondent count. These are entering students who answered the survey, not all admitted students.","url":"https://projects.dailyprincetonian.com/frosh-survey-2029/about.html","resultsUrl":"https://drive.google.com/file/d/1GFdTUI1XRZe0AkJs-x6r_yy4cwPP8itq/view","card":"C13"},"support":[{"label":"Private SAT/ACT tutoring","percent":17.05,"n":827},{"label":"Paid SAT/ACT tutoring class","percent":15.84,"n":827},{"label":"Private application assistance","percent":29.36,"n":848}],"education":[{"label":"Did not complete high school","percent":3.14,"profile":"hs"},{"label":"High school degree or GED","percent":6.97,"profile":"hs"},{"label":"Some college","percent":4.41,"profile":"some"},{"label":"Two-year college degree","percent":1.97,"profile":null},{"label":"Four-year college degree","percent":16.14,"profile":"ba"},{"label":"Master’s or professional degree","percent":45.3,"profile":"grad"},{"label":"Doctorate","percent":22.07,"profile":"grad"}],"educationN":861,"educationContext":{"hs":"About 89.9% of respondents reported a parent with education beyond high school, above the category in your illustrative profile.","some":"Your selected background matches “Some college.” The survey reports two-year degrees separately.","ba":"About 67.4% of respondents reported a parent with a graduate or professional degree, above the bachelor’s category in your illustrative profile.","grad":"About 67.4% of respondents reported a parent with a graduate or professional degree, matching the category in your illustrative profile."},"legacy":{"title":"Legacy status and admission","rows":[{"label":"Legacy applicants at a parent’s college","percent":36.4},{"label":"Same legacy applicants, estimated without preference","percent":11.7},{"label":"Nonlegacy applicants at the reference college","percent":9.3}],"caption":"Admission rates for non-athlete, regular-decision applicants applying to multiple colleges in a selected Ivy+ sample, with test-score adjustments. The middle bar is an estimated counterfactual. This historical research uses admissions records from subsets of years through 2015; it is not a current Duke-specific rate.","card":"C14"},"selectivity":{"label":"Duke, Class of 2029","percent":5.2,"card":"C15","url":"https://admissions.duke.edu/wp-content/uploads/2026/02/2029ClassProfile.pdf","text":"At Duke, about 5% of applicants were admitted to the Class of 2029 (reported rate: 5.2%)."}}};
+/* Pure rules shared by the browser and Node regression tests. */
+(function (root) {
+  const level = (bins, id) => {
+    const bin = bins.find(b => b.id === id);
+    if (!bin) throw new Error('Choose a valid starting profile.');
+    return bin.level;
+  };
+  function resources(model, profile) {
+    const e = level(model.eduBins, profile.edu), a = level(model.areaBins, profile.area);
+    return { money: Math.min(5, 1 + e + a), know: Math.min(5, 1 + e) };
+  }
+  function budget(round, selected, res) {
+    const picked = round.choices.filter(c => selected.includes(c.id));
+    let time = 3, money = res.money, know = res.know;
+    for (const c of picked) {
+      time -= c.cost.time || 0;
+      money += (c.gain?.money || 0) - (c.cost.money || 0);
+      know -= c.cost.know || 0;
+    }
+    return { time, money, know, valid: time >= 0 && money >= 0 && know >= 0 };
+  }
+  function commit(round, selected, res, fx) {
+    const b = budget(round, selected, res);
+    if (!b.valid) throw new Error('Your choices exceed the available budget.');
+    const next = { ...fx };
+    for (const c of round.choices.filter(c => selected.includes(c.id))) {
+      for (const [key, value] of Object.entries(c.fx || {})) next[key] = (next[key] || 0) + value;
+    }
+    return { res: { money: b.money, know: b.know }, fx: next };
+  }
+  function simulate(model, profile, fx, luck) {
+    if (!Number.isFinite(luck) || luck < 0 || luck >= 1) throw new Error('Luck must be a draw in [0, 1).');
+    const w = model.weights;
+    const parts = {
+      'Parental education': w.parentEdu * level(model.eduBins, profile.edu),
+      'Neighborhood': w.neighborhood * level(model.areaBins, profile.area),
+      'Early activities': w.early * fx.early,
+      'Schoolwork': w.skill * fx.skill,
+      'Credentials': w.cred * fx.cred,
+      'Connections': w.conn * fx.conn,
+      'Application work': w.effort * fx.effort,
+      'Luck': w.luck * luck
+    };
+    const score = w.base + Object.values(parts).reduce((a, b) => a + b, 0);
+    return { parts, score, luck, result: score >= model.gate.admit ? 'Admitted' : score >= model.gate.waitlist ? 'Waitlisted' : 'Not admitted' };
+  }
+  function replay(model, rounds, profile, history) {
+    let res = resources(model, profile), fx = { early: 0, skill: 0, cred: 0, conn: 0, effort: 0 };
+    for (let i = 0; i < history.length; i++) {
+      if (!budget(rounds[i], history[i], res).valid) return { feasible: false, stage: rounds[i].title };
+      ({ res, fx } = commit(rounds[i], history[i], res, fx));
+    }
+    return { feasible: true, res, fx };
+  }
+  function decisionFor(model, score) {
+    return score >= model.gate.admit ? 'Admitted' : score >= model.gate.waitlist ? 'Waitlisted' : 'Not admitted';
+  }
+  // The reference pool is a weighted distribution, integrated over uniform luck.
+  // It is fixed by the rules, not by a visitor's choices or new random samples.
+  function referenceRank(model, score) {
+    return Math.max(0, Math.min(1, model.reference.distribution.reduce((n, p) =>
+      n + p.weight * Math.max(0, Math.min(1, (score - p.base) / model.weights.luck)), 0)));
+  }
+  function calibrate(model, rounds) {
+    if (!(model.weights.luck > 0)) throw new Error('Calibration requires a positive luck range.');
+    const paths = [], profiles = [];
+    const profileCount = model.eduBins.length * model.areaBins.length;
+    for (const e of model.eduBins) for (const a of model.areaBins) {
+      const profile = { edu: e.id, area: a.id }, own = [];
+      function walk(i, res, fx, weight) {
+        if (i === rounds.length) {
+          const p = { base: simulate(model, profile, fx, 0).score, weight };
+          paths.push(p); own.push(p); return;
+        }
+        const round = rounds[i];
+        const choices = Array.from({ length: 2 ** round.choices.length }, (_, mask) =>
+          round.choices.filter((_, j) => mask & (1 << j)).map(c => c.id))
+          .filter(ids => budget(round, ids, res).valid);
+        for (const ids of choices) {
+          const next = commit(round, ids, res, fx);
+          walk(i + 1, next.res, next.fx, weight / choices.length);
+        }
+      }
+      walk(0, resources(model, profile), { early: 0, skill: 0, cred: 0, conn: 0, effort: 0 }, 1 / profileCount);
+      profiles.push({ ...profile, paths: own });
+    }
+    const grouped = new Map();
+    for (const p of paths) {
+      const key = p.base.toFixed(10);
+      grouped.set(key, (grouped.get(key) || 0) + p.weight);
+    }
+    const distribution = [...grouped].map(([base, weight]) => ({ base: Number(base), weight })).sort((a,b) => a.base - b.base);
+    const max = Math.max(...distribution.map(p => p.base)) + model.weights.luck;
+    const calibrated = { ...model, reference: { distribution } };
+    function quantile(rank) {
+      let lo = 0, hi = max;
+      for (let i = 0; i < 80; i++) {
+        const mid = (lo + hi) / 2;
+        if (referenceRank(calibrated, mid) < rank) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+    const gate = { admit: quantile(.95), waitlist: quantile(.65) };
+    const admittedShare = base => Math.max(0, Math.min(1, (base + model.weights.luck - gate.admit) / model.weights.luck));
+    return { gate, reference: {
+      admitted: .05, waitlisted: .30, notAdmitted: .65,
+      scale: Math.ceil(max * 2) / 2, pathCount: paths.length, distribution,
+      method: 'Each of the 12 starting backgrounds has equal weight. At each stage, every affordable combination of activities, including no activities, is equally likely. Luck is uniform from 0 to 1. The reference distribution is calculated exactly and stays fixed during a visit. These assumptions do not estimate the composition or behavior of real applicants.',
+      profiles: profiles.map(p => ({ edu: p.edu, area: p.area,
+        admitted: p.paths.reduce((n, x) => n + x.weight * profileCount * admittedShare(x.base), 0),
+        bestScoreLimit: Math.max(...p.paths.map(x => x.base)) + model.weights.luck }))
+    } };
+  }
+  function experience(model, rounds, profile, history, luck) {
+    const life = replay(model, rounds, profile, history);
+    if (!life.feasible || history.length !== rounds.length) throw new Error('Complete a feasible life before comparing applications.');
+    const outcome = simulate(model, profile, life.fx, luck);
+    let res = resources(model, profile);
+    const stages = rounds.map((r, i) => {
+      const choices = r.choices.filter(c => history[i].includes(c.id));
+      const b = budget(r, history[i], res);
+      const unavailable = r.choices.filter(c => !history[i].includes(c.id) && !budget(r, [...history[i], c.id], res).valid).map(c => c.id);
+      res = { money: b.money, know: b.know };
+      return { title: r.title, choices, used: 3 - b.time, unused: b.time, unavailable };
+    });
+    const matched = model.eduBins.flatMap(e => model.areaBins.map(a => {
+      const other = { edu: e.id, area: a.id };
+      const path = replay(model, rounds, other, history);
+      return { profile: other, own: other.edu === profile.edu && other.area === profile.area, feasible: path.feasible,
+        stage: path.stage, ...simulate(model, other, life.fx, luck) };
+    }));
+    const feasible = matched.filter(p => p.feasible);
+    const lower = feasible.filter(p => p.score < outcome.score - 1e-10).length;
+    const tied = feasible.filter(p => Math.abs(p.score - outcome.score) <= 1e-10).length;
+    const classesAndEssays = stages.slice(1).flatMap(s => s.choices).filter(c => ['grades','essay'].includes(c.id)).reduce((n,c) => n + c.cost.time, 0);
+    return { outcome, stages, matched, lower, tied, count: feasible.length, percentile: Math.round(lower / feasible.length * 100),
+      classesAndEssays, preparationTimePercent: Math.round(classesAndEssays / 6 * 100) };
+  }
+  function assessment(argument, answers) {
+    const accepted = argument.premises.filter(p => answers[p.id] === 'accept');
+    const rejected = argument.premises.filter(p => answers[p.id] === 'reject');
+    const unsure = argument.premises.filter(p => answers[p.id] === 'unsure');
+    const unassessed = argument.premises.filter(p => !['accept','reject','unsure'].includes(answers[p.id]));
+    const unresolved = [...unsure, ...unassessed];
+    const kind = rejected.length ? 'challenged' : unresolved.length ? 'unresolved' : 'accepted';
+    const groups = [
+      ['You accept', accepted], ['You reject', rejected],
+      ['You are unsure about', unsure], ['You have not assessed', unassessed]
+    ];
+    const details = groups.filter(([,premises]) => premises.length).map(([verb,premises]) =>
+      `${verb} ${premises.map(p => `${p.id} (${p.feedbackLabel || p.text})`).join('; ')}.`);
+    const implication = {
+      challenged: 'You reject at least one premise, so this argument does not establish the conclusion for you. Its conclusion could still be supported by other reasons.',
+      unresolved: unassessed.length ? 'You haven’t responded to every premise yet.' : 'You’re unsure about at least one premise, so you haven’t accepted the argument as a whole.',
+      accepted: 'You accept all the premises. Together with the givens, they support the argument’s conclusion.'
+    }[kind];
+    const text = [...details, implication].join(' ');
+    return { kind, accepted, rejected, unsure, unassessed, unresolved, details, implication, text };
+  }
+
+  function reviewProgress(verdict, state) {
+    const completed = verdict.arguments.filter(a =>
+      a.premises.every(p => ['accept', 'reject', 'unsure'].includes(state.assessments[a.id]?.[p.id])) &&
+      ['matches', 'partly', 'different'].includes(state.fits[a.id]));
+    return { completed, ready: ['yes', 'no'].every(position => completed.some(a => a.position === position)) };
+  }
+  function commitmentSummary(argument, answers, content) {
+    const entry = content.commitments[argument.id];
+    const match = entry.cases.find(c => Object.entries(c.when).every(([id, value]) => answers[id] === value));
+    if (match) return match.text;
+    return argument.premises.map(p => entry.premises[p.id][answers[p.id]] || `You have not assessed ${p.id}.`).join(' ');
+  }
+  function beliefFollowup(verdicts, states, content) {
+    const values = {};
+    const premises = [];
+    for (const v of verdicts) {
+      values[`${v.id}.revised`] = states[v.id]?.revised;
+      for (const a of v.arguments) for (const p of a.premises) {
+        const value = states[v.id]?.assessments?.[a.id]?.[p.id];
+        values[`${v.id}.${a.id}.${p.id}`] = value;
+        premises.push({ ...p, value });
+      }
+    }
+    const followup = content.followups.find(q => Object.entries(q.when).every(([key, value]) => values[key] === value));
+    let prompt = followup.prompt;
+    if (followup.id === 'open-question') {
+      const premise = premises.find(p => p.value === 'unsure') || premises.find(p => p.value === 'reject');
+      if (premise) prompt = `You ${premise.value === 'unsure' ? 'were unsure about' : 'rejected'} ${premise.id}: “${premise.text}” Which part would you most want to examine further?`;
+    }
+    return { ...followup, prompt, key: `${followup.id}:${JSON.stringify(values)}` };
+  }
+  const reflectionKey = (fair, deserved) => ['yes', 'no'].includes(fair) && ['yes', 'no'].includes(deserved) ? `${fair}_${deserved}` : 'uncertain';
+  const api = { level, resources, budget, commit, simulate, replay, assessment, reviewProgress, reflectionKey, commitmentSummary, beliefFollowup, experience, decisionFor, referenceRank, calibrate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.EarnedCore = api;
+})(typeof window === 'undefined' ? globalThis : window);
+</script>
+  <script>/* Rendering only. Argument content is in data/; rule functions are in core.js. */
+const C = window.EarnedCore;
+const D = {};
+const fresh = () => ({ screen: 'landing', profile: { edu: '', area: '' }, res: {}, fx: { early: 0, skill: 0, cred: 0, conn: 0, effort: 0 }, ri: 0, sel: [], drafts: {}, history: [], outcome: null, cur: 'fair', v: {}, followups: {}, evidence: 'education', objection: 'tracking' });
+let S = fresh();
+const $ = s => document.querySelector(s);
+const labels = { yes: 'Yes', no: 'No', unsure: 'Unsure' };
+function h(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (value !== false && value != null) node.setAttribute(key, value);
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child == null || child === false) continue;
+    node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+const button = (text, fn, attrs = {}) => h('button', { type: 'button', onclick: fn, ...attrs }, text);
+const title = text => h('h1', { class: 'screen-title', tabindex: '-1' }, text);
+const note = text => h('p', { class: 'note' }, text);
+const row = (...children) => h('div', { class: 'row' }, children);
+const sourceButtons = ids => ids.map(id => button(D.cards.find(c => c.id === id).short, () => openCard(id), { class: 'link', 'aria-haspopup': 'dialog' }));
+function render(newScreen = false) {
+  const activeId = document.activeElement?.id;
+  $('#app').setAttribute('data-screen', S.screen);
+  $('#app').replaceChildren(...[...hud(), ...screens[S.screen]()].flat(Infinity).filter(child => child != null && child !== false));
+  if (newScreen) {
+    $('#app h1')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else if (activeId) document.getElementById(activeId)?.focus({ preventScroll: true });
+}
+function show(screen) { S.screen = screen; render(true); }
+function reset() { S = fresh(); show('landing'); }
+function stateFor(id) {
+  return S.v[id] ||= { initial: null, selected: null, assessments: {}, fits: {}, revised: null };
+}
+function judgments(name, selected, update) {
+  return row(...Object.entries(labels).map(([value, text]) => button(text, () => update(value), {
+    id: `${name}-${value}`, class: selected === value ? 'picked' : 'ghost', 'aria-pressed': String(selected === value)
+  })));
+}
+function clearLaterChoices(round) {
+  S.history = S.history.slice(0, round);
+  for (const key of Object.keys(S.drafts)) if (Number(key) > round) delete S.drafts[key];
+  S.outcome = null;
+  S.v = {}; S.followups = {};
+}
+function setProfile(key, value) {
+  if (S.profile[key] === value) return;
+  S.profile[key] = value;
+  S.history = []; S.drafts = {}; S.sel = []; S.res = {}; S.outcome = null; S.v = {}; S.followups = {};
+}
+function visitRound(round) {
+  const replay = C.replay(D.model, D.rounds, S.profile, S.history.slice(0, round));
+  S.res = replay.res; S.fx = replay.fx; S.ri = round;
+  S.sel = [...(S.drafts[round] || S.history[round] || [])];
+  show('round');
+}
+function stageAvailable(stage) {
+  if (stage === 0 || stage === 7) return true;
+  if (stage === 1) return !!(S.profile.edu && S.profile.area && Object.keys(S.res).length);
+  if (stage === 2) return S.history.length >= 1;
+  if (stage === 3) return S.history.length >= 2;
+  if (stage === 4) return !!S.outcome;
+  if (stage === 5) return !!S.outcome && !!S.v.fair?.revised;
+  return !!S.outcome && !!S.v.fair?.revised && !!S.v.deserved?.revised;
+}
+function visitStage(stage) {
+  if (!stageAvailable(stage)) return;
+  if (stage === 0) show('profile');
+  else if (stage === 1 || stage === 2) visitRound(stage - 1);
+  else if (stage === 3) {
+    if (S.outcome) { const replay = C.replay(D.model, D.rounds, S.profile, S.history); S.res = replay.res; S.fx = replay.fx; show('outcome'); }
+    else visitRound(2);
+  }
+  else if (stage === 4 || stage === 5) { S.cur = stage === 4 ? 'fair' : 'deserved'; show('verdict'); }
+  else show(stage === 6 ? 'map' : 'closing');
+}
+function hud() {
+  if (S.screen === 'landing') return [];
+  const stages = ['Start', 'Early years', 'School', 'Decision', 'Fairness', 'Desert', 'Reflection', 'Proposal'];
+  const i = S.screen === 'profile' ? 0 : S.screen === 'round' ? 1 + S.ri : S.screen === 'outcome' ? 3 : S.screen === 'map' ? 6 : S.screen === 'closing' ? 7 : S.screen === 'verdict' && S.cur === 'deserved' ? 5 : 4;
+  return [h('nav', { class: 'hud', 'aria-label': 'Your progress' },
+    h('ol', { class: 'track' }, stages.map((text, n) => h('li', { class: n < i ? 'done' : n === i ? 'now' : '', 'aria-current': n === i ? 'step' : null }, button(text, () => visitStage(n), { class: 'stage-link', disabled: !stageAvailable(n), 'aria-label': `Go to ${text}` })))),
+    S.screen === 'round' ? h('div', { class: 'meters', role: 'status', 'aria-live': 'polite' }, (() => {
+      const b = C.budget(D.rounds[S.ri], S.sel, S.res);
+      return [`Time left: ${b.time} / 3`, `Wealth after choices: ${b.money}`, `Know-how after choices: ${b.know}`].map(text => h('span', {}, text));
+    })()) : null)];
+}
+function rules() {
+  const m = D.model;
+  return [h('p', {}, m.site.method), h('p', {}, m.weightsNote),
+    h('p', {}, 'Education levels are 0–3; neighborhood levels are 0–2. Starting wealth is min(5, 1 + education + setting); know-how is min(5, 1 + education). Each stage grants 3 time units. Wealth and know-how carry forward. Know-how units represent available help with tasks; spending them does not imply forgetting.'),
+    h('p', {}, `The highest-scoring 5% of a fixed simulated applicant pool are admitted. The next 30% are waitlisted; the remaining 65% are not admitted to this college. The waitlist is an illustrative design choice, not a reported college rate. Cutoffs are approximately ${m.gate.admit.toFixed(3)} for admission and ${m.gate.waitlist.toFixed(3)} for waitlisting; decisions use the full values.`),
+    h('p', {}, m.reference.method),
+    h('p', {}, `Scores sum the contributions below. Luck is drawn once, from 0 (inclusive) to 1 (exclusive), and multiplied by ${m.weights.luck.toFixed(2)}. Its deliberately broad range allows every background a possible admission path; it does not measure talent or estimate randomness in real admissions.`),
+    h('table', {}, h('caption', {}, 'Illustrative score rules'), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Component'), h('th', { scope: 'col' }, 'Weight'))),
+      h('tbody', {}, Object.entries(m.weights).map(([key, value]) => h('tr', {}, h('th', { scope: 'row' }, key), h('td', {}, value.toFixed(2)))))),
+    h('p', {}, 'Every background has an affordable route to admission with favorable luck. None guarantees admission without activities.')];
+}
+function openDialog(children) {
+  const d = $('#card');
+  d.replaceChildren(...children.flat(Infinity).filter(child => child != null && child !== false), button('×', () => d.close(), { class: 'dialog-close', id: 'close-card', 'aria-label': 'Close dialog' }));
+  d.scrollTop = 0;
+  if (!d.open) d.showModal();
+  $('#close-card').focus({ preventScroll: true });
+}
+function openCard(id) {
+  const c = D.cards.find(x => x.id === id);
+  openDialog([h('h2', { id: 'card-title' }, c.short), h('p', {}, c.claim), h('dl', {},
+    ...[['Type', c.type], ['Source', c.source], ['Where to find it', c.locator], ['Limits of the argument, in my view', c.limitation]].flatMap(([key, text]) => [h('dt', {}, key), h('dd', {}, text)])),
+    c.url ? h('p', {}, h('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, 'Read the author’s source (opens a new tab)')) : null,
+    id === 'M1' ? h('details', {}, h('summary', {}, 'Full illustrative rules'), rules()) : null]);
+}
+function openSources() {
+  openDialog([h('h2', { id: 'card-title' }, 'Sources & method'),
+    h('p', {}, 'The sources below explain the ideas behind the experience. The simulation rules show how those ideas have been illustrated here.'),
+    h('details', {}, h('summary', {}, 'Inspect the simulation rules'), rules()),
+    h('h3', {}, 'Works informing the project'),
+    ...D.bibliography.map(c => h('section', { class: 'source-entry' }, h('h4', {}, c.title), h('p', {}, c.citation), note(c.locator), h('p', {}, c.use), c.url ? h('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, 'Open source (new tab)') : null)),
+    h('h3', {}, 'About the policy proposal'),
+    h('p', {}, 'The funded community-college transfer guarantee is a proposal developed for this project, drawing on Fishkin’s opportunity pluralism, Rawls’s account of fair opportunity, and Reeves’s analysis of opportunity hoarding. Its funding, credit recognition, and support provisions are proposed design choices, rather than a policy prescribed by these authors. Its feasibility, costs, and effects would need evaluation.'),
+    h('h3', {}, 'About the arguments'),
+    h('p', {}, 'The arguments apply concepts from the readings to the admissions decision. While they offer reasons for each judgment, they do not exhaust the reasons you might have for agreeing with a conclusion.'),
+    ]);
+}
+function profileChoices(key, bins) {
+  return h('div', { class: 'choices' }, bins.map(b => button([h('b', {}, b.label), b.desc], () => { setProfile(key, b.id); render(); }, {
+    id: `${key}-${b.id}`, class: `choice${S.profile[key] === b.id ? ' picked' : ''}`, 'aria-pressed': String(S.profile[key] === b.id)
+  })));
+}
+function startLife() {
+  visitRound(0);
+}
+function finishRound() {
+  const r = D.rounds[S.ri];
+  if (!C.budget(r, S.sel, S.res).valid) return;
+  const previous = S.history[S.ri];
+  const unchanged = previous && previous.length === S.sel.length && previous.every(id => S.sel.includes(id));
+  if (!unchanged) clearLaterChoices(S.ri);
+  const next = C.commit(r, S.sel, S.res, S.fx);
+  S.history[S.ri] = [...S.sel]; S.drafts[S.ri] = [...S.sel];
+  S.res = next.res; S.fx = next.fx;
+  if (S.ri < D.rounds.length - 1) visitRound(S.ri + 1);
+  else { S.outcome ||= C.simulate(D.model, S.profile, S.fx, Math.random()); show('outcome'); }
+}
+function compareRows() {
+  return D.model.areaBins.map(a => {
+    const profile = { ...S.profile, area: a.id };
+    const replay = C.replay(D.model, D.rounds, profile, S.history);
+    const o = C.simulate(D.model, profile, S.fx, S.outcome.luck);
+    return h('tr', {}, h('th', { scope: 'row' }, a.label), h('td', {}, o.score.toFixed(3)), h('td', {}, o.result),
+      h('td', {}, replay.feasible ? 'Yes' : `Not affordable: ${replay.stage}`));
+  });
+}
+function argumentView(v, st) {
+  const a = v.arguments.find(a => a.id === st.selected);
+  if (!a) return [];
+  const answers = st.assessments[a.id] ||= {};
+  const result = C.assessment(a, answers);
+  return [h('h2', {}, a.label), h('section', { class: 'given', 'aria-label': 'Given in this case' }, h('h3', {}, 'Given'), h('p', {}, a.given.text), sourceButtons(a.given.cards)),
+    ...a.premises.map(p => h('section', { class: `prem ${p.kind === 'normative' ? 'normative' : ''}` },
+      h('p', { class: 'tag', id: `premise-${a.id}-${p.id}` }, `${p.id} · ${p.application ? 'Normative application' : 'Moral principle'}`),
+      h('p', {}, p.text), p.sourceContext ? note(p.sourceContext) : null, sourceButtons(p.cards),
+      h('fieldset', {}, h('legend', {}, `Do you accept ${p.id}?`), ...['accept', 'reject', 'unsure'].map(value => h('label', { class: 'opt' },
+        h('input', { type: 'radio', id: `${a.id}-${p.id}-${value}`, name: `${a.id}-${p.id}`, value, checked: answers[p.id] === value, onchange: () => { answers[p.id] = value; render(); } }), ` ${value[0].toUpperCase() + value.slice(1)}`))))),
+    h('div', { class: 'concl', 'aria-label': 'Argument’s conclusion' }, h('p', {}, `${a.conclusionLead}:`), h('p', {}, a.conclusion)), note(a.limit),
+    a.premises.every(p => answers[p.id]) ? h('div', { class: 'status', role: 'status', 'aria-live': 'polite' }, result.details.map(text => h('p', {}, text)), h('p', {}, result.implication)) : null,
+    h('fieldset', {}, h('legend', {}, 'Does this argument reflect your view?'),
+      ...[['matches', 'Yes'], ['partly', 'Partly'], ['different', 'No']].map(([value, text]) => h('label', { class: 'opt' }, h('input', {
+        type: 'radio', id: `${a.id}-fit-${value}`, name: `${a.id}-fit`, checked: st.fits[a.id] === value,
+        onchange: () => { st.fits[a.id] = value; render(); }
+      }), ` ${text}`)))];
+}
+function summary(v) {
+  const st = stateFor(v.id);
+  return h('section', { class: 'summary-card' }, h('h2', {}, v.question),
+    h('p', {}, `First answer: ${labels[st.initial]}. After both arguments: ${labels[st.revised]}.`),
+    ...v.arguments.filter(a => st.assessments[a.id]).map(a => {
+      const result = C.assessment(a, st.assessments[a.id]);
+      return h('div', { class: 'assessment-summary', 'data-assessment': result.kind }, h('h3', {}, a.label), h('p', { class: 'argument-conclusion' }, `${a.conclusionLead}: ${a.conclusion}`),
+        h('p', { class: 'commitment-summary' }, C.commitmentSummary(a, st.assessments[a.id], D.lenses)),
+        h('details', { class: 'response-record' }, h('summary', {}, 'Review your responses'), result.details.map(text => h('p', {}, text)), h('p', {}, result.implication)), note(`Reflects your view: ${{ matches: 'yes', partly: 'partly', different: 'no' }[st.fits[a.id]] || 'not specified'}.`),
+        h('details', {}, h('summary', {}, 'Your premise assessments'),
+          h('p', {}, 'Given: ', a.given.text), h('dl', {}, a.premises.flatMap(p => [h('dt', {}, `${p.id}: ${st.assessments[a.id][p.id] || 'unassessed'}`), h('dd', {}, p.text)]))),
+        result.kind === 'accepted' && st.revised !== 'unsure' && a.position !== st.revised ? h('p', { class: 'status' }, a.acceptanceNote || 'You accept all the premises, but your final answer differs from the argument’s conclusion. How would you explain the difference?') : null);
+    }),
+    button('Revisit this question', () => { S.cur = v.id; show('verdict'); }, { class: 'ghost', id: `revisit-${v.id}` }));
+}
+function followupView() {
+  const q = C.beliefFollowup(D.premises.verdicts, S.v, D.lenses);
+  const selected = S.followups[q.key];
+  const answer = q.options.find(o => o.id === selected);
+  return h('section', { class: 'followup', 'aria-labelledby': 'followup-title', 'data-followup': q.id },
+    h('h2', { id: 'followup-title' }, 'A question to consider'),
+    h('fieldset', {}, h('legend', {}, q.prompt), ...q.options.map(o => h('label', { class: 'opt' },
+      h('input', { type: 'radio', id: `followup-${o.id}`, name: 'belief-followup', checked: selected === o.id,
+        onchange: () => { S.followups[q.key] = o.id; render(); } }), ` ${o.label}`))),
+    answer ? h('div', { class: 'status', role: 'status', 'aria-live': 'polite' }, h('p', {}, answer.text), sourceButtons(q.cards)) : null);
+}
+const shortStage = ['Caregiver decisions · ages 0–5', 'Your school years · ages 6–17', 'Your senior year'];
+const colors = ['navy','gold','claret','slate','navy','gold','claret','slate'];
+function lifeSnapshot() {
+  if (!S.outcome || S.history.length !== D.rounds.length) return null;
+  return h('details', { class: 'life-snapshot' }, h('summary', {}, `The decision you’re considering: ${S.outcome.result}`),
+    h('p', {}, `${D.model.areaBins.find(b => b.id === S.profile.area).label} · Parental education: ${D.model.eduBins.find(b => b.id === S.profile.edu).label}`),
+    ...D.rounds.map((r,i) => h('p', {}, h('b', {}, `${r.title}: `), r.choices.filter(c => S.history[i].includes(c.id)).map(c => c.label).join('; ') || 'No activities selected')));
+}
+function timeChart(x) {
+  return h('section', { class: 'visual-panel', 'aria-labelledby': 'time-heading' }, h('h2', { id: 'time-heading' }, 'Where your time went'),
+    ...x.stages.map((s,i) => h('div', { class: 'time-stage' }, h('h3', {}, shortStage[i]),
+      h('div', { class: 'time-rail', role: 'img', 'aria-label': `${shortStage[i]}: ${s.used} of 3 time units used, ${s.unused} unspent` },
+        ...s.choices.map((c,n) => h('span', { class: `time-piece tone-${colors[n]}`, style: `width:${c.cost.time / 3 * 100}%`, 'aria-hidden': 'true' }, `${Math.round(c.cost.time / 3 * 100)}%`)),
+        s.unused ? h('span', { class: 'time-piece time-unused', style: `width:${s.unused / 3 * 100}%`, 'aria-hidden': 'true' }, `${Math.round(s.unused / 3 * 100)}%`) : null),
+      h('ul', { class: 'chart-key' }, ...s.choices.map((c,n) => h('li', {}, h('span', { class: `swatch tone-${colors[n]}`, 'aria-hidden': 'true' }), `${c.label} · ${c.cost.time}/3 time units`)),
+        s.unused ? h('li', {}, h('span', { class: 'swatch time-unused', 'aria-hidden': 'true' }), `Unspent · ${s.unused}/3 time units`) : null),
+      s.unavailable.length ? h('details', { class: 'budget-context' }, h('summary', {}, 'What else could you afford?'), note('Adding these activities alongside your choices would exceed your time or resources:'), h('ul', {}, ...D.rounds[i].choices.filter(c => s.unavailable.includes(c.id)).map(c => h('li', {}, c.label)))) : null)),
+    h('p', { class: 'chart-takeaway' }, `${x.preparationTimePercent}% of your available school and senior-year time went to classes and application essays.`),
+    note('Early-years time represents caregiver decisions. Time units are illustrative; an unselected activity does not establish a lack of effort.'));
+}
+function scoreChart(x) {
+  const parts = x.outcome.parts;
+  const entries = [['Family background', parts['Parental education'] + parts.Neighborhood], ['Preparation activities', parts['Early activities'] + parts.Schoolwork + parts.Credentials + parts['Application work']], ['Connections', parts.Connections], ['Luck', parts.Luck]];
+  return h('section', { class: 'visual-panel', 'aria-labelledby': 'score-heading' }, h('h2', { id: 'score-heading' }, 'What shaped your score'),
+    h('div', { class: 'score-total' }, h('strong', {}, x.outcome.score.toFixed(3)), h('span', {}, 'total score')),
+    h('div', { class: 'score-rail score-stack', role: 'img', 'aria-label': `Score ${x.outcome.score.toFixed(3)}; admission cutoff approximately ${D.model.gate.admit.toFixed(3)}. ${entries.map(([k,v]) => `${k}: ${v.toFixed(3)}`).join('; ')}` },
+      ...entries.map(([key,value],i) => value ? h('span', { class: `score-piece tone-${colors[i]}`, style: `width:${value / D.model.reference.scale * 100}%`, 'aria-hidden': 'true' }) : null),
+      h('span', { class: 'admission-line', style: `left:${D.model.gate.admit / D.model.reference.scale * 100}%`, 'aria-hidden': 'true' })),
+    h('div', { class: 'chart-scale' }, h('span', {}, '0'), h('span', {}, `Admission: ≈${D.model.gate.admit.toFixed(3)}`), h('span', {}, `${D.model.reference.scale} score points`)),
+    h('dl', { class: 'score-key' }, ...entries.map(([key,value],i) => h('div', {}, h('dt', {}, h('span', { class: `swatch tone-${colors[i]}`, 'aria-hidden': 'true' }), key),
+      h('dd', {}, `${value.toFixed(3)} · ${x.outcome.score ? Math.round(value / x.outcome.score * 100) : 0}%`)))),
+    note('Rounded percentages show each component’s share of your score. Preparation includes early-years activities, schoolwork, extracurriculars, test preparation, and application work. The dashed line marks the admission cutoff.'),
+    h('details', {}, h('summary', {}, 'Full score breakdown'), h('dl', {}, ...Object.entries(parts).flatMap(([key,value]) => [h('dt', {}, key), h('dd', {}, value.toFixed(3))]))),
+    note('* These numbers explain your score in the simulation, not your chances at a real college.'), sourceButtons(['M1']));
+}
+function matchedChart(x) {
+  return h('section', { class: 'visual-panel', 'aria-labelledby': 'matched-heading' }, h('h2', { id: 'matched-heading' }, 'Same activities, different starting points'),
+    h('div', { class: 'comparison-stat' }, h('strong', {}, `${x.lower} of ${x.count}`), h('span', {}, `affordable comparison profiles scored below yours (${x.percentile}%).`)),
+    h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Matched starting-profile comparison' }, h('table', { class: 'matched-table' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Parental education'), ...D.model.areaBins.map(a => h('th', { scope: 'col' }, a.label.split(',')[0])))),
+      h('tbody', {}, ...D.model.eduBins.map(e => h('tr', {}, h('th', { scope: 'row' }, e.label), ...D.model.areaBins.map(a => {
+        const p = x.matched.find(m => m.profile.edu === e.id && m.profile.area === a.id);
+        return h('td', { class: `${p.own ? 'matched-own ' : ''}${!p.feasible ? 'matched-infeasible' : p.result === 'Admitted' ? 'matched-admit' : 'matched-other'}` },
+          p.own ? h('b', { class: 'you-marker' }, 'You') : null,
+          h('span', { class: 'matched-score' }, p.score.toFixed(3)), h('span', { class: 'matched-result' }, p.result),
+          !p.feasible ? h('span', { class: 'matched-warning' }, `Not affordable: ${p.stage}`) : null);
+      })))))),
+    note(`${x.tied} ${x.tied === 1 ? 'profile has' : 'profiles have'} your score, including yours. Each cell uses your activities and luck, with one of the 12 starting profiles. Unaffordable paths are excluded from the percentage. This is a fixed illustrative comparison, not a real applicant percentile.`));
+}
+function percentBar(label, percent, extra = '', highlight = false) {
+  return h('div', { class: `data-bar${highlight ? ' data-bar-highlight' : ''}` }, h('div', { class: 'bar-label' }, h('span', {}, label, highlight ? h('b', { class: 'profile-marker' }, 'Your background') : null), h('b', {}, `${percent.toFixed(1)}%`)),
+    h('div', { class: 'percent-rail', role: 'img', 'aria-label': `${label}: ${percent.toFixed(1)}%${extra ? `. ${extra}` : ''}` }, h('span', { style: `width:${percent}%` })), extra ? note(extra) : null);
+}
+function evidenceChart() {
+  const c = D.context, view = S.evidence || 'education';
+  return h('section', { class: 'visual-panel evidence-panel', 'aria-labelledby': 'evidence-heading' }, h('h2', { id: 'evidence-heading' }, 'Your opportunities in context'),
+    h('div', { class: 'evidence-tabs', role: 'group', 'aria-label': 'Real-data comparisons' }, ...[['education','Parental education'],['support','Preparation support'],['legacy','Admission and advantage']].map(([id,label]) => button(label, () => { S.evidence = id; render(); }, { id: `evidence-${id}`, class: `ghost${view === id ? ' picked' : ''}`, 'aria-pressed': String(view === id) }))),
+    view === 'legacy' ? h('div', { class: 'evidence-content', role: 'region', 'aria-label': c.legacy.title }, h('h3', {}, c.legacy.title),
+      ...c.legacy.rows.map(r => percentBar(r.label,r.percent)), note(c.legacy.caption), sourceButtons([c.legacy.card])) :
+    h('div', { class: 'evidence-content', role: 'region', 'aria-label': c.survey.title }, h('h3', {}, c.survey.title),
+      view === 'education' ? [h('p', { class: 'chart-takeaway' }, c.educationContext[S.profile.edu]),
+        ...c.education.map(r => percentBar(r.label,r.percent,'',r.profile === S.profile.edu)), note(`Highest parental education reported; ${c.educationN} respondents. Education provides context for the model’s know-how resource; it does not measure know-how directly.`)] :
+      [h('p', { class: 'chart-takeaway' }, S.history[2]?.includes('prep') ? 'You selected a paid test-preparation course in senior year.' : 'You did not select a paid test-preparation course in senior year.'),
+        ...c.support.map(r => percentBar(r.label,r.percent,`${r.n} respondents`)),
+        note('Tutoring categories can overlap. Private application assistance excludes test tutoring, prep books, and unpaid help from family, peers, or teachers. The simulation does not record whether you used that kind of assistance.')],
+      h('details', {}, h('summary', {}, 'About this survey'), h('p', {}, c.survey.method)), sourceButtons([c.survey.card])));
+}
+function applicantPoolChart(score) {
+  const m = D.model, rank = C.referenceRank(m, score), bins = 50;
+  const bars = Array.from({length: bins}, (_,i) => {
+    const lo = i / bins * m.reference.scale, hi = (i + 1) / bins * m.reference.scale;
+    return { share: C.referenceRank(m, hi) - C.referenceRank(m, lo), result: C.decisionFor(m, (lo + hi) / 2) };
+  });
+  const peak = Math.max(...bars.map(b => b.share));
+  return h('section', { class: 'visual-panel pool-panel', 'aria-labelledby': 'pool-heading' },
+    h('h2', { id: 'pool-heading' }, 'Your place in the applicant pool'),
+    h('p', { class: 'chart-takeaway', id: 'pool-rank' }, `Your score is higher than ${(Math.floor(rank * 1000) / 10).toFixed(1)}% of the simulated applicant pool.`),
+    h('div', { class: 'pool-histogram', role: 'img', 'aria-label': `Illustrative applicant score distribution. Your score: ${score.toFixed(3)}. Admission cutoff: approximately ${m.gate.admit.toFixed(3)}; waitlist cutoff: approximately ${m.gate.waitlist.toFixed(3)}. Five percent admitted, thirty percent waitlisted, sixty-five percent not admitted.` },
+      ...bars.map(b => h('span', { class: `pool-column ${b.result === 'Admitted' ? 'pool-admit' : b.result === 'Waitlisted' ? 'pool-wait' : 'pool-other'}`, style: `height:${b.share / peak * 100}%`, 'aria-hidden': 'true' })),
+      h('span', { class: 'pool-cutoff', style: `left:${m.gate.admit / m.reference.scale * 100}%`, 'aria-hidden': 'true' }),
+      h('span', { class: 'pool-you', style: `left:${Math.max(.5,Math.min(99.5,score / m.reference.scale * 100))}%`, 'aria-hidden': 'true' }, h('b', {}, 'You'))),
+    h('div', { class: 'chart-scale' }, h('span', {}, 'Lower scores'), h('span', {}, 'Higher scores')),
+    h('ul', { class: 'pool-key chart-key' }, ...[['pool-admit','Admitted: top 5%'],['pool-wait','Waitlisted: next 30%'],['pool-other','Not admitted: remaining 65%']].map(([c,t]) => h('li', {}, h('span', { class: `swatch ${c}`, 'aria-hidden': 'true' }), t))),
+    note('The dashed line marks the admission cutoff. The waitlist does not imply acceptance at another college. These bands describe the fixed simulated pool, not the share of site visitors who will receive each result.'),
+    h('details', {}, h('summary', {}, 'How the comparison works'), h('p', {}, m.reference.method), h('p', {}, 'The score weights and broad luck range are illustrative. They preserve unequal access to preparation while giving every background a possible path to admission. A high rank under these rules does not establish greater talent, effort, or moral desert.')));
+}
+function decisionView() {
+  const x = C.experience(D.model,D.rounds,S.profile,S.history,S.outcome.luck);
+  return [h('p', { class: 'part' }, 'Part 1 · illustrative simulation'), title(`Decision: ${x.outcome.result}`),
+    h('p', { class: 'application-scope' }, 'Your application to an illustrative Ivy+ college'),
+    h('section', { class: 'selectivity-reference', 'aria-label': 'Illustrative admission bands' }, h('div', {}, h('strong', {}, '5% admitted'), h('span', {}, '30% waitlisted · 65% not admitted')),
+      h('div', { class: 'admission-dots', role: 'img', 'aria-label': 'Of every 100 applicants in the simulated reference pool, 5 are admitted, 30 waitlisted, and 65 not admitted.' }, ...Array.from({length:100}, (_,i) => h('span', { class: i < 5 ? 'admitted-dot' : i < 35 ? 'waitlisted-dot' : '', 'aria-hidden': 'true' }))),
+      note(`${D.context.selectivity.text} The simulation uses a 5% admission band as a selectivity reference; its 30% waitlist band is a design choice.`), sourceButtons([D.context.selectivity.card])),
+    h('div', { class: 'applicant-header' }, h('span', {}, D.model.areaBins.find(a => a.id === S.profile.area).label), h('span', {}, `Parental education: ${D.model.eduBins.find(e => e.id === S.profile.edu).label}`)),
+    applicantPoolChart(x.outcome.score), h('div', { class: 'decision-grid' }, timeChart(x), scoreChart(x)), matchedChart(x), evidenceChart(),
+    row(button('Examine the arguments', () => show('turn')), button('Inspect the rules', () => openCard('M1'), { class: 'ghost' }))];
+}
+
+const screens = {
+  landing: () => [h('div', { class: 'seal', 'aria-hidden': 'true' }, '§'), title('Earned?'), h('p', { class: 'tagline' }, D.model.site.tagline),
+    ...D.model.site.centralQuestion.map(q => h('p', { class: 'lede' }, q)),
+    h('div', { class: 'how' }, h('p', {}, h('b', {}, 'Part 1: an illustrative life. '), 'Make choices within the circumstances you are given, then apply to an Ivy+ college.'),
+      h('p', { class: 'main-part' }, h('b', {}, 'Part 2: examine the arguments. '), 'Consider the moral principles behind your judgment, then explore a proposal for reform.')),
+    row(button('Begin', () => show('profile')), button('Inspect the rules', () => openCard('M1'), { class: 'ghost' })),
+    h('p', { class: 'method-note' }, D.model.site.method)],
+  profile: () => [h('p', { class: 'part' }, 'Part 1 · illustrative simulation'), title('A starting point you did not choose'), h('p', {}, 'Choose a background to explore, or draw one at random! In the random draw, each option has an equal chance of being selected.'),
+    row(button('Draw a background', () => { for (const [key, bins] of [['edu', D.model.eduBins], ['area', D.model.areaBins]]) setProfile(key, bins[Math.floor(Math.random() * bins.length)].id); render(); }, { id: 'draw-background' })),
+    h('p', {}, '(You might also try the background closest to your own and think back to your experiences with school and college applications. Keep those experiences in mind as you consider merit and moral desert. See whether the arguments challenge your first answer!)'),
+    h('h2', {}, 'Parental education'), profileChoices('edu', D.model.eduBins), h('h2', {}, 'Your neighborhood'), note(D.model.areaNote), profileChoices('area', D.model.areaBins), h('div', {}, sourceButtons(['C12'])),
+    row(button('Start this life', startLife, { disabled: !(S.profile.edu && S.profile.area) }))],
+  round: () => {
+    const r = D.rounds[S.ri], b = C.budget(r, S.sel, S.res);
+    return [h('p', { class: 'part' }, 'Part 1 · illustrative simulation'), title(r.title), h('p', { class: 'event' }, r.text), S.ri === 0 ? note('Choose the activities your resources allow! While time resets at each stage, unspent wealth and know-how carry forward. Know-how represents the help available to you in navigating school and applications.') : null,
+      h('div', { class: 'choices' }, r.choices.map(c => {
+        const picked = S.sel.includes(c.id), next = picked ? S.sel.filter(id => id !== c.id) : [...S.sel, c.id];
+        const affordable = C.budget(r, next, S.res).valid;
+        const price = [c.cost.time && `${c.cost.time} time`, c.cost.money && `${c.cost.money} wealth`, c.cost.know && `${c.cost.know} know-how`, c.gain?.money && `earns ${c.gain.money} wealth`].filter(Boolean).join(' · ');
+        return button([h('b', {}, c.label), c.desc, h('span', { class: 'choice-cost' }, price), !picked && !affordable ? h('span', { class: 'choice-cost' }, 'Not enough resources for this choice') : null],
+          () => { clearLaterChoices(S.ri); S.sel = next; S.drafts[S.ri] = [...next]; render(); }, { id: `activity-${c.id}`, class: `choice${picked ? ' picked' : ''}`, 'aria-pressed': String(picked), disabled: !picked && !affordable });
+      })),
+      !b.valid ? h('p', { class: 'err', role: 'alert' }, 'You’re over budget. Remove an activity or add the extra shift to continue.') : null,
+      h('div', {}, sourceButtons(r.cards)),
+      row(button(S.ri < D.rounds.length - 1 ? 'Next stage' : 'Send application', finishRound, { disabled: !b.valid, id: 'advance-round' }))];
+  },
+  outcome: decisionView,
+  turn: () => [title('Was the decision justified?'), h('p', { class: 'event' }, 'Although the score explains how the decision was reached, it does not establish whether the process was fair or the outcome deserved.'),
+    h('p', {}, 'Give your first answer, then consider the arguments on both sides. You’ll assess the illustrative case, with your own experiences as a point of comparison. Afterward, you can keep your answer or revise it.'),
+    row(button('Begin the argument', () => { S.cur = 'fair'; show('verdict'); }))],
+  verdict: () => {
+    const v = D.premises.verdicts.find(v => v.id === S.cur), st = stateFor(v.id);
+    const out = [h('p', { class: 'part' }, 'Part 2 · examine the arguments'), title(v.question), h('p', {}, v.scope), lifeSnapshot()];
+    if (!st.initial) return [...out, h('h2', {}, 'Your first reaction'), judgments(`${v.id}-initial`, null, value => {
+      st.initial = value;
+      if (value !== 'unsure') st.selected = v.arguments.find(a => a.position === value).id;
+      render();
+    })];
+    out.push(note(`Your first answer: ${labels[st.initial]}.`),
+      h('h2', {}, 'Read both sides'), note('The facts of the illustrative case are listed as givens. Consider whether you accept the moral principles applied to those facts, then assess the competing argument before returning to your judgment.'),
+      h('div', { class: 'choices' }, v.arguments.map(a => button(a.label, () => { st.selected = a.id; render(); }, {
+        id: `argument-${a.id}`, class: `choice${st.selected === a.id ? ' picked' : ''}`, 'aria-pressed': String(st.selected === a.id)
+      }))), ...argumentView(v, st));
+    if (!st.selected) return out;
+    const progress = C.reviewProgress(v, st);
+    if (!progress.ready) {
+      const selected = v.arguments.find(a => a.id === st.selected);
+      const currentDone = progress.completed.some(a => a.id === selected.id);
+      const other = v.arguments.find(a => a.position !== selected.position);
+      out.push(note(`${progress.completed.length} of ${v.arguments.length} arguments reviewed. ${currentDone ? 'Now consider the other side.' : 'Respond to each premise and the question above to continue.'}`));
+      out.push(row(button('Examine the competing argument', () => { st.selected = other.id; render(); document.querySelector('.prem')?.scrollIntoView({ block: 'start' }); }, { id: 'competing-argument', disabled: !currentDone })));
+      return out;
+    }
+    out.push(h('h2', {}, 'After considering both sides'), h('h3', { id: 'revised-question' }, v.question), note(`Your first answer: ${labels[st.initial]}. Answer the question again; you can keep your answer or change it.`),
+      h('div', { role: 'group', 'aria-labelledby': 'revised-question' }, judgments(`${v.id}-revised`, st.revised, value => { st.revised = value; render(); })),
+      row(button(v.id === 'fair' ? 'Next question' : 'See your reflection', () => { if (v.id === 'fair') { S.cur = 'deserved'; show('verdict'); } else show('map'); },
+        { disabled: !progress.ready || !st.revised, id: 'advance-verdict' })));
+    return out;
+  },
+  map: () => {
+    const fair = stateFor('fair'), deserved = stateFor('deserved');
+    const hasCaveat = D.premises.verdicts.some(v => v.arguments.some(a => {
+      const st = stateFor(v.id);
+      return st.assessments[a.id] && (C.assessment(a, st.assessments[a.id]).kind !== 'accepted' || st.fits[a.id] !== 'matches' || (st.revised !== 'unsure' && st.revised !== a.position));
+    }));
+    return [title('Your reflection'), h('h2', {}, C.reflectionKey(fair.revised, deserved.revised) === 'uncertain' ? 'An open judgement' : 'What your answers suggest'),
+      hasCaveat ? h('div', { class: 'status', role: 'status' }, 'Below, you can review your answers alongside the premises you accepted, rejected, or were unsure about.') : null,
+      ...D.premises.verdicts.map(summary), followupView(),
+      h('h2', {}, 'Moral desert and legitimate expectations'), h('p', {}, 'Rawls distinguishes moral desert from legitimate expectations under a just scheme of cooperation. Meeting institutional requirements can establish a legitimate claim without showing that someone morally deserves every resulting advantage.'), h('p', {}, 'Sandel raises a further concern: meritocratic hubris among winners and humiliation among those left behind. These questions concern how institutions distribute opportunity and social esteem, not only how they select individuals.'),
+      h('div', {}, sourceButtons(['C8','C9'])), row(button('Consider a reform', () => show('closing')), button('Start over', reset, { class: 'ghost' }))];
+  },
+  closing: () => {
+    const c = D.closing, objection = c.objections.find(o => o.id === S.objection);
+    return [h('p', { class: 'part' }, 'Part 2 · institutional reform'), title(c.title), h('p', { class: 'lede' }, c.thesis), h('h2', {}, c.proposal), note(c.intro),
+      ...c.design.map(x => h('details', {}, h('summary', {}, x.title), h('p', {}, x.text))),
+      h('h2', {}, 'The argument for this proposal'), h('ol', { class: 'policy-argument' }, c.argument.map(x => h('li', {}, h('b', {}, `${x.label}. `), x.text))),
+      h('h2', {}, 'Consider the objections'),
+      h('div', { class: 'choices' }, c.objections.map(o => button(o.title, () => { S.objection = o.id; render(); }, {
+        id: `objection-${o.id}`, class: `choice${S.objection === o.id ? ' picked' : ''}`, 'aria-pressed': String(S.objection === o.id)
+      }))),
+      h('section', { class: 'status', 'aria-live': 'polite' }, h('h3', {}, objection.title), h('p', {}, h('b', {}, 'Objection. '), objection.objection), h('p', {}, h('b', {}, 'Response. '), objection.reply)),
+      h('div', {}, sourceButtons(c.sources)),
+      row(button(stageAvailable(6) ? 'Back to your reflection' : 'Return to the start', () => visitStage(stageAvailable(6) ? 6 : 0), { class: 'ghost' }), button('Start over', reset, { class: 'ghost' }))];
+  }
+};
+(async function boot() {
+  try {
+    const names = ['cards','model','premises','lenses','rounds','closing','bibliography','context'];
+    if (window.EARNED_DATA) Object.assign(D, window.EARNED_DATA);
+    else {
+      const data = await Promise.all(names.map(async name => {
+        const response = await fetch(`data/${name}.json`);
+        if (!response.ok) throw new Error(`Could not load ${name}`);
+        return response.json();
+      }));
+      names.forEach((name, i) => { D[name] = data[i]; });
+    }
+    $('#sources-button').addEventListener('click', openSources);
+    render();
+  } catch (error) {
+    $('#sources-button').disabled = true;
+    $('#app').replaceChildren(title('The experience could not load'), h('p', { class: 'err', role: 'alert' }, 'Open earned_single.html directly, or serve this complete folder with a local web server. The multi-file version needs its data folder.'));
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>
